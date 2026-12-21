@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="sw">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#14532d">
+<title>Ramani Kariakoo</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
+<style>
+:root{--ink:#17201b;--paper:#fff;--muted:#5d6b62;--line:#dfe5e1;--brand:#14532d;--accent:#facc15}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;font:16px/1.4 system-ui,sans-serif;color:var(--ink)}
+#map{position:fixed;inset:0;background:#e8ece9}
+#top{position:fixed;z-index:3;top:0;left:0;right:0;padding:calc(8px + env(safe-area-inset-top)) 10px 0;pointer-events:none}
+#top>*{pointer-events:auto}
+.bar{display:flex;gap:6px}
+#q{flex:1;min-width:0;height:48px;border:2px solid var(--brand);border-radius:12px;padding:0 14px;font-size:16px;background:var(--paper);color:var(--ink)}
+button{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:12px;min-height:44px;padding:0 12px}
+button:focus-visible,#q:focus-visible{outline:3px solid var(--accent)}
+#lang{font-weight:700;min-width:52px}
+#chips{display:flex;gap:6px;overflow-x:auto;padding:8px 0;scrollbar-width:none}
+.chip{white-space:nowrap;border-radius:99px;min-height:38px;display:flex;align-items:center;gap:6px}
+.chip[aria-pressed=true]{background:var(--ink);color:#fff}
+.dot{width:10px;height:10px;border-radius:50%;flex:none}
+#results{background:var(--paper);border-radius:12px;max-height:45vh;overflow:auto;box-shadow:0 8px 24px #0003}
+#results button{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:10px 14px}
+small{color:var(--muted);display:block}
+#sheet{position:fixed;z-index:4;left:0;right:0;bottom:0;max-height:48vh;overflow:auto;background:var(--paper);border-radius:18px 18px 0 0;box-shadow:0 -6px 24px #0003;padding:14px 16px calc(14px + env(safe-area-inset-bottom))}
+#sheet h2{font-size:1.2rem;padding-right:48px}
+#close{position:absolute;right:10px;top:8px;min-width:44px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.primary{background:var(--brand);color:#fff;border-color:var(--brand);font-weight:600;flex:1}
+.tag{border:2px solid;border-radius:99px;padding:2px 10px;font-size:.9rem}
+.warn{background:#fef9c3;border-radius:8px;padding:6px 10px;margin-top:8px;font-size:.88rem}
+#sheet a{display:flex;align-items:center;justify-content:center;flex:1;min-height:44px;border:1px solid var(--brand);border-radius:12px;color:var(--brand);font-weight:600;text-decoration:none}
+pre{background:#f1f5f2;padding:8px;border-radius:8px;white-space:pre-wrap;font-size:.8rem;margin-top:8px}
+#tools{position:fixed;z-index:2;right:10px;bottom:calc(40px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:8px}
+#tools button{width:48px;height:48px;border-radius:50%;box-shadow:0 2px 8px #0003;font-size:1.3rem;padding:0}
+#tools button[aria-pressed=true]{background:var(--accent)}
+#status{position:fixed;z-index:2;left:10px;right:70px;bottom:40px;background:var(--ink);color:#fff;padding:8px 12px;border-radius:10px;font-size:.9rem}
+[hidden]{display:none!important}
+@media(min-width:760px){
+ #top{right:auto;width:400px}
+ #sheet{right:auto;width:400px;left:10px;bottom:10px;border-radius:18px;max-height:55vh}
+}
+</style>
+</head>
+<body>
+<div id="map"></div>
+<div id="top">
+  <div class="bar"><input id="q" type="search" autocomplete="off"><button id="lang"></button></div>
+  <div id="chips"></div>
+  <div id="unverified" class="warn" hidden></div>
+  <div id="results" hidden></div>
+</div>
+<div id="tools"><button id="add" aria-pressed="false">＋</button><button id="me">◎</button></div>
+<div id="status" role="status" hidden></div>
+<section id="sheet" hidden><button id="close">✕</button><div id="body"></div></section>
+
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<script src="https://unpkg.com/fuse.js@7.0.0/dist/fuse.min.js"></script>
+<script src="data.js"></script>
+<script>
+const T={
+ sw:{search:"Tafuta viatu, mtaa, jengo…",go:"Nipeleke",gmaps:"Google Maps",report:"Ripoti mabadiliko",sample:"Data ya mfano, haijathibitishwa.",noinfo:"Bado hakuna taarifa za bidhaa.",street:"Mtaa",building:"Jengo",floor:"Ghorofa",none:"Hakuna matokeo",loading:"Inapakia mitaa…",fail:"Imeshindikana kupakia mitaa. Gusa hapa kujaribu tena.",fromMarket:"Uko mbali au eneo lako halipatikani: njia inaanzia Soko la Kariakoo.",walk:"kwa miguu",min:"dak",routing:"Inatafuta njia…",noroute:"Njia haikupatikana. Jaribu Google Maps.",tapAdd:"Gusa ramani mahali pa jengo",copy:"Nakili",copied:"Imenakiliwa",near:"Uko nje ya soko la Kariakoo",mapfail:"Ramani ya nyuma haipatikani, nimetumia ramani mbadala.",nogeom:"Maumbo ya mitaa hayajapakiwa: orodha pekee, bila ramani.",outside:"Hapa ni nje ya soko",leaves:"Sehemu ya njia hii iko nje ya soko.",prov:"Mipaka ya soko haijathibitishwa"},
+ en:{search:"Search shoes, street, building…",go:"Take me there",gmaps:"Google Maps",report:"Report a change",sample:"Sample data, not verified.",noinfo:"No commodity information yet.",street:"Street",building:"Building",floor:"Floor",none:"No results",loading:"Loading streets…",fail:"Could not load streets. Tap here to retry.",fromMarket:"You are far away or your location is unavailable: route starts at Kariakoo Market.",walk:"on foot",min:"min",routing:"Finding route…",noroute:"No route found. Try Google Maps.",tapAdd:"Tap the map where the building is",copy:"Copy",copied:"Copied",near:"You are outside Kariakoo market",mapfail:"Main map background unavailable, using a backup map.",nogeom:"Street shapes did not load: list only, no map highlight.",outside:"That is outside the market",leaves:"Part of this route goes outside the market.",prov:"Market boundary not verified yet"},
+ fr:{search:"Chercher chaussures, rue, bâtiment…",go:"M'y emmener",gmaps:"Google Maps",report:"Signaler un changement",sample:"Données d'exemple, non vérifiées.",noinfo:"Pas encore d'informations sur les produits.",street:"Rue",building:"Bâtiment",floor:"Étage",none:"Aucun résultat",loading:"Chargement des rues…",fail:"Rues non chargées. Touchez ici pour réessayer.",fromMarket:"Vous êtes loin ou votre position est indisponible : l'itinéraire part du marché de Kariakoo.",walk:"à pied",min:"min",routing:"Recherche de l'itinéraire…",noroute:"Aucun itinéraire. Essayez Google Maps.",tapAdd:"Touchez la carte à l'emplacement du bâtiment",copy:"Copier",copied:"Copié",near:"Vous êtes hors du marché de Kariakoo",mapfail:"Fond de carte indisponible, carte de secours utilisée.",nogeom:"Les tracés des rues n'ont pas chargé : liste seulement, sans carte.",outside:"Cet endroit est hors du marché",leaves:"Une partie de l'itinéraire sort du marché.",prov:"Limites du marché non vérifiées"}
+};
+const $=id=>document.getElementById(id);
+const store={get(k){try{return localStorage.getItem(k)}catch{return null}},set(k,v){try{localStorage.setItem(k,v)}catch{}}};
+let lang=store.get('lang')||'sw', filter=null, items=[], fuse, current=null, adding=false, pos=null, ready=false, pending=false;
+const tr=k=>T[lang][k];
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ'’]/g,'');
+const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e};
+const btn=(text,fn,cls)=>{const b=el('button',text,cls);b.onclick=fn;return b};
+const empty={type:'FeatureCollection',features:[]};
+const status=(msg,fn)=>{const s=$('status');s.hidden=!msg;s.textContent=msg||'';s.onclick=fn||null};
+
+const map=new maplibregl.Map({container:'map',style:'https://tiles.openfreemap.org/styles/liberty',center:CONFIG.center,zoom:15.6,attributionControl:{compact:true}});
+new maplibregl.Marker({color:'#14532d'}).setLngLat(CONFIG.center).addTo(map);
+const meDot=el('div');meDot.style.cssText='width:18px;height:18px;border-radius:50%;background:#2563eb;border:3px solid #fff;box-shadow:0 0 0 2px #2563eb';
+const meMarker=new maplibregl.Marker({element:meDot});
+
+// --- Market boundary (boundary.geojson) ---
+let rings=null; // list of polygons, each [outer, ...holes]
+const inRing=([x,y],r)=>{let c=false;for(let i=0,j=r.length-1;i<r.length;j=i++){const [a,b]=r[i],[d,e]=r[j];if((b>y)!==(e>y)&&x<(d-a)*(y-b)/(e-b)+a)c=!c}return c};
+const inside=p=>!rings||rings.some(([o,...h])=>inRing(p,o)&&!h.some(r=>inRing(p,r)));
+const ringBounds=()=>rings.flatMap(r=>r[0]).reduce((b,p)=>b.extend(p),new maplibregl.LngLatBounds(rings[0][0][0],rings[0][0][0]));
+// keep only the parts of a street that are inside (points every ~5 m)
+function clip(line){
+  if(!rings)return [line];
+  const out=[];let run=[];
+  const push=p=>{if(inside(p))run.push(p);else{if(run.length>1)out.push(run);run=[]}};
+  line.forEach((b,i)=>{
+    const a=line[i-1];
+    if(a){const n=Math.ceil(dist(a,b)/5);for(let k=1;k<n;k++)push([a[0]+(b[0]-a[0])*k/n,a[1]+(b[1]-a[1])*k/n])}
+    push(b);
+  });
+  if(run.length>1)out.push(run);
+  return out;
+}
+async function loadBoundary(){
+  try{
+    const r=await fetch('boundary.geojson');if(!r.ok)return;
+    let g=await r.json();g=g.features?g.features[0].geometry:g.geometry||g;
+    rings=g.type==='Polygon'?[g.coordinates]:g.type==='MultiPolygon'?g.coordinates:null;
+  }catch{}
+}
+// The camera cannot leave the market or zoom out past it
+function lockView(){
+  const b=rings?ringBounds():new maplibregl.LngLatBounds([CONFIG.bbox[1],CONFIG.bbox[0]],[CONFIG.bbox[3],CONFIG.bbox[2]]);
+  map.setMaxBounds(null);map.setMinZoom(0);
+  map.fitBounds(b,{padding:20,animate:false});
+  map.setMinZoom(map.getZoom());map.setMaxBounds(map.getBounds());
+}
+function maskOutside(){
+  const world=[[-180,-85],[180,-85],[180,85],[-180,85],[-180,-85]];
+  map.addSource('mask',{type:'geojson',data:{type:'Feature',geometry:{type:'Polygon',coordinates:[world,...rings.map(r=>r[0])]}}});
+  map.addLayer({id:'mask',type:'fill',source:'mask',paint:{'fill-color':'#e8ece9'}},map.getLayer('sel')?'sel':undefined);
+  map.addLayer({id:'edge',type:'line',source:'mask',filter:['==','$type','Polygon'],paint:{'line-color':'#14532d','line-width':3}},map.getLayer('sel')?'sel':undefined);
+}
+
+const RASTER={version:8,sources:{osm:{type:'raster',tiles:['https://tile.openstreetmap.org/{z}/{x}/{y}.png'],tileSize:256,maxzoom:19,attribution:'© OpenStreetMap contributors'}},layers:[{id:'osm',type:'raster',source:'osm'}]};
+let fellBack=false;
+function fallbackStyle(){if(fellBack||ready)return;fellBack=true;status(tr('mapfail'));map.setStyle(RASTER)}
+map.on('error',e=>{if(!ready&&!map.isStyleLoaded())setTimeout(fallbackStyle,300)});
+setTimeout(()=>{if(!ready)fallbackStyle()},9000);
+
+function setup(){
+  if(map.getSource('streets'))return;
+  if(rings&&!map.getSource('mask'))maskOutside();
+  lockView();
+  map.addSource('streets',{type:'geojson',data:empty});
+  map.addSource('places',{type:'geojson',data:empty});
+  map.addSource('route',{type:'geojson',data:empty});
+  map.addSource('sel',{type:'geojson',data:empty});
+  map.addLayer({id:'sel',type:'line',source:'sel',paint:{'line-color':'#facc15','line-width':16},layout:{'line-cap':'round'}});
+  map.addLayer({id:'streets',type:'line',source:'streets',paint:{'line-color':['get','color'],'line-width':['case',['get','known'],7,3],'line-opacity':.85},layout:{'line-cap':'round'}});
+  map.addLayer({id:'route',type:'line',source:'route',paint:{'line-color':'#2563eb','line-width':6,'line-dasharray':[1,1.4]}});
+  map.addLayer({id:'places',type:'circle',source:'places',paint:{'circle-radius':11,'circle-color':['get','color'],'circle-stroke-width':3,'circle-stroke-color':'#fff'}});
+  ready=true;if(!fellBack)status('');
+  if(fuse)draw();
+}
+map.on('style.load',setup);
+map.on('resize',()=>{if(ready)lockView()});
+
+map.on('click',e=>{
+  $('results').hidden=true;$('q').blur();
+  if(adding)return addPlace(e.lngLat);
+  if(!ready)return;
+  const p=e.point, hit=map.queryRenderedFeatures([[p.x-10,p.y-10],[p.x+10,p.y+10]],{layers:['places','streets']});
+  const f=hit.find(h=>h.layer.id==='places')||hit[0];
+  if(f)select(items.find(i=>i.id===f.properties.id));
+});
+
+const OVERPASS=['https://overpass-api.de/api/interpreter','https://overpass.kumi.systems/api/interpreter','https://overpass.private.coffee/api/interpreter'];
+async function loadStreets(){
+  const cacheKey='osm-v2-'+(rings?ringBounds().toArray().join():'box');
+  let data;try{data=JSON.parse(store.get(cacheKey))}catch{}
+  if(!data){
+    status(tr('loading'));
+    // 1) streets.json made by get_streets.py (fast, works without Overpass)
+    try{const r=await fetch('streets.json');if(r.ok){data=await r.json()}}catch{}
+    // 2) live from Overpass, trying several servers
+    if(!data?.length){
+      const bb=rings&&ringBounds();
+      const [s,w,n,e]=bb?[bb.getSouth(),bb.getWest(),bb.getNorth(),bb.getEast()]:CONFIG.bbox;
+      const query=`[out:json][timeout:25];way["highway"]["name"](${s},${w},${n},${e});out geom;`;
+      for(const url of OVERPASS){
+        try{
+          const r=await fetch(url,{method:'POST',body:new URLSearchParams({data:query}),signal:AbortSignal.timeout(20000)});
+          if(!r.ok)continue;
+          const json=await r.json();
+          const d=(json.elements||[]).filter(w=>w.tags?.name&&w.geometry?.length).map(w=>({name:w.tags.name,line:w.geometry.map(g=>[g.lon,g.lat])}));
+          if(d.length){data=d;break}
+        }catch{}
+      }
+    }
+    if(data?.length)store.set(cacheKey,JSON.stringify(data));
+  }
+  if(!data?.length){build([]);status(tr('nogeom'),loadStreets);return}
+  status('');build(data);
+}
+
+function build(ways){
+  const byName={};
+  ways.forEach(w=>clip(w.line).forEach(l=>(byName[w.name]??=[]).push(l)));
+  const key=n=>norm(n).replace(/\b(street|road|avenue|mtaa|wa|barabara|ya)\b/g,'').trim();
+  items=Object.entries(byName).map(([name,lines],i)=>{
+    const d=STREETS.find(s=>s.names.includes(key(name)));
+    const all=lines.flat();
+    return {id:'s'+i,type:'street',name,key:key(name),lines,all,cats:d?.cats||[],sample:d?.sample,at:all[Math.floor(all.length/2)]};
+  });
+  PLACES.forEach((p,i)=>{
+    let at=p.lat!=null?[p.lon,p.lat]:null;
+    if(!at&&p.corner){
+      const [a,b]=p.corner.map(k=>items.filter(x=>x.type==='street'&&x.key===k).flatMap(x=>x.all));
+      let best=Infinity;
+      a.forEach(x=>b.forEach(y=>{const d=dist(x,y);if(d<best&&d<60){best=d;at=x}}));
+    }
+    if(at&&inside(at))items.push({id:'p'+i,type:'place',name:p.name,cats:p.cats,floor:p.floor,sample:p.sample,at});
+  });
+  if(!ways.length){ // no street shapes: keep search and filters useful with names only
+    STREETS.forEach((d,i)=>items.push({id:'n'+i,type:'street',name:d.names[0].replace(/^./,c=>c.toUpperCase()),key:d.names[0],lines:[],all:[],cats:d.cats,sample:d.sample,at:CONFIG.center,noGeom:true}));
+  }
+  items.forEach(i=>i.words=i.cats.flatMap(c=>{const x=CATEGORIES[c];return [x.sw,x.en,x.fr,...x.words]}));
+  fuse=new Fuse(items,{keys:['name','words'],threshold:.3,ignoreLocation:true,getFn:(o,path)=>{const v=o[path[0]];return Array.isArray(v)?v.map(norm):norm(v)}});
+  if(ready)draw();
+}
+
+const color=i=>i.cats.length?CATEGORIES[filter&&i.cats.includes(filter)?filter:i.cats[0]].color:'#94a3b8';
+function draw(){
+  if(!ready)return;
+  const show=items.filter(i=>!filter||i.cats.includes(filter));
+  const fc=f=>({type:'FeatureCollection',features:f});
+  map.getSource('streets').setData(fc(show.filter(i=>i.type==='street'&&i.lines.length).map(i=>({type:'Feature',properties:{id:i.id,color:color(i),known:i.cats.length>0},geometry:{type:'MultiLineString',coordinates:i.lines}}))));
+  map.getSource('places').setData(fc(show.filter(i=>i.type==='place').map(i=>({type:'Feature',properties:{id:i.id,color:color(i)},geometry:{type:'Point',coordinates:i.at}}))));
+}
+
+const catNames=i=>i.cats.map(c=>CATEGORIES[c][lang]).join(', ');
+function search(){
+  const q=norm($('q').value.trim()), box=$('results');
+  if(!fuse){if(q||filter)status(tr('loading'));return}
+  if(!q&&!filter){box.hidden=true;return}
+  let list=q?fuse.search(q).map(r=>r.item):items;
+  if(filter)list=list.filter(i=>i.cats.includes(filter));
+  box.replaceChildren(...list.slice(0,12).map(i=>{
+    const b=btn(i.name,()=>select(i));
+    b.append(el('small',tr(i.type==='street'?'street':'building')+(i.cats.length?' · '+catNames(i):'')));
+    return b;
+  }));
+  if(!list.length)box.append(el('small',tr('none')));
+  box.hidden=false;
+}
+
+function open(...nodes){$('body').replaceChildren(...nodes);$('sheet').hidden=false;$('tools').hidden=innerWidth<760;status('')}
+function close(){$('sheet').hidden=true;$('tools').hidden=false;current=null;if(ready){map.getSource('sel').setData(empty);map.getSource('route').setData(empty)}}
+
+function select(i){
+  if(!i)return;
+  current=i;$('results').hidden=true;$('q').blur();
+  map.getSource('route').setData(empty);
+  map.getSource('sel').setData(i.type==='street'?{type:'Feature',geometry:{type:'MultiLineString',coordinates:i.lines}}:empty);
+  const tags=el('div',null,'row');
+  i.cats.forEach(c=>{const s=el('span',CATEGORIES[c][lang],'tag');s.style.borderColor=CATEGORIES[c].color;tags.append(s)});
+  const actions=el('div',null,'row');
+  if(!i.noGeom)actions.append(btn(tr('go'),()=>route(i),'primary'));
+  actions.append(btn(tr('report'),()=>report(i)));
+  const nodes=[el('h2',i.name),el('small',tr(i.type==='street'?'street':'building')+(i.floor?` · ${tr('floor')} ${i.floor}`:'')),i.cats.length?tags:el('p',tr('noinfo'))];
+  if(i.noGeom)nodes.push(el('p',tr('nogeom'),'warn'));
+  if(i.sample)nodes.push(el('p',tr('sample'),'warn'));
+  open(...nodes,actions);
+  if(!i.noGeom)map.easeTo({center:i.at,zoom:16.8,offset:[0,innerWidth<760?-60:0]});
+}
+
+function dist(a,b){const r=Math.PI/180,x=(b[0]-a[0])*r*Math.cos((a[1]+b[1])*r/2),y=(b[1]-a[1])*r;return Math.hypot(x,y)*6371000}
+function locate(){return new Promise(res=>{
+  if(!navigator.geolocation)return res(null);
+  navigator.geolocation.getCurrentPosition(p=>{pos=[p.coords.longitude,p.coords.latitude];meMarker.setLngLat(pos).addTo(map);res(pos)},()=>res(null),{enableHighAccuracy:true,timeout:8000,maximumAge:15000});
+})}
+
+async function route(i){
+  if(pending)return;pending=true;
+  status(tr('routing'));
+  const here=await locate();
+  const near=here&&(rings?inside(here):dist(here,CONFIG.center)<3000);
+  const from=near?here:CONFIG.center;
+  // nearest point of a street, or the building itself
+  const to=i.type==='street'?i.all.reduce((a,b)=>dist(from,b)<dist(from,a)?b:a):i.at;
+  const gmaps=`https://www.google.com/maps/dir/?api=1&destination=${to[1]},${to[0]}&travelmode=walking`;
+  const link=()=>{const a=el('a',tr('gmaps'));a.href=gmaps;a.target='_blank';a.rel='noopener';return a};
+  try{
+    const r=await fetch(`https://routing.openstreetmap.de/routed-foot/route/v1/foot/${from.join()};${to.join()}?overview=full&geometries=geojson`,{signal:AbortSignal.timeout(12000)});
+    const rt=(await r.json()).routes[0];
+    if(current!==i)return;
+    map.getSource('route').setData({type:'Feature',geometry:rt.geometry});
+    const c=rt.geometry.coordinates,b=c.reduce((b,p)=>b.extend(p),new maplibregl.LngLatBounds(c[0],c[0]));
+    const wide=innerWidth>=760;
+    const nodes=[el('h2',i.name),el('p',`${Math.round(rt.distance)} m · ${Math.max(1,Math.round(rt.duration/60))} ${tr('min')} ${tr('walk')}`)];
+    if(!rt.geometry.coordinates.every(inside))nodes.push(el('p',tr('leaves'),'warn'));
+    if(!near)nodes.push(el('p',tr('fromMarket'),'warn'));
+    const row=el('div',null,'row');row.append(link(),btn('←',()=>select(i)));
+    open(...nodes,row);
+    map.fitBounds(b,{padding:wide?{top:80,bottom:80,left:440,right:60}:{top:140,bottom:$('sheet').offsetHeight+30,left:40,right:40},maxZoom:17.5});
+  }catch{
+    if(current===i){open(el('h2',i.name),el('p',tr('noroute')),link())}
+  }finally{pending=false;status('')}
+}
+
+function report(i){
+  const msg=`Kariakoo: ${i.name} (${i.at[1].toFixed(6)}, ${i.at[0].toFixed(6)}) - `;
+  window.open(`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg)}`,'_blank','noopener');
+}
+
+// Field collection: tap the map and copy a ready-made entry for data.js
+function addPlace({lng,lat}){
+  if(!inside([lng,lat]))return status(tr('outside'));
+  setAdding(false);
+  const code=`{ name:"", lat:${lat.toFixed(6)}, lon:${lng.toFixed(6)}, floor:"", cats:[""], sample:false },`;
+  const b=btn(tr('copy'),async()=>{try{await navigator.clipboard.writeText(code);b.textContent=tr('copied')}catch{}},'primary');
+  const row=el('div',null,'row');row.append(b);
+  open(el('h2',tr('building')),el('pre',code),row);
+}
+function setAdding(v){adding=v;$('add').setAttribute('aria-pressed',v);status(v?tr('tapAdd'):'')}
+
+function ui(){
+  document.documentElement.lang=lang;
+  $('q').placeholder=tr('search');$('q').setAttribute('aria-label',tr('search'));
+  $('lang').textContent=lang.toUpperCase();$('unverified').textContent=tr('prov');
+  $('add').setAttribute('aria-label',tr('tapAdd'));$('me').setAttribute('aria-label','GPS');$('close').setAttribute('aria-label','Close');
+  $('chips').replaceChildren(...Object.entries(CATEGORIES).map(([k,c])=>{
+    const b=btn(c[lang],()=>{filter=filter===k?null:k;close();ui();if(fuse)draw();search()},'chip');
+    const d=el('span',null,'dot');d.style.background=c.color;b.prepend(d);
+    b.setAttribute('aria-pressed',filter===k);return b;
+  }));
+}
+$('q').oninput=search;$('q').onfocus=()=>{close();search()};
+$('lang').onclick=()=>{lang={sw:'en',en:'fr',fr:'sw'}[lang];store.set('lang',lang);ui();if(current)select(current);search()};
+$('close').onclick=close;
+$('add').onclick=()=>{close();setAdding(!adding)};
+$('me').onclick=async()=>{const p=await locate();if(p&&(rings?inside(p):dist(p,CONFIG.center)<3000))map.easeTo({center:p,zoom:17});else status(tr('near'),()=>status(''))};
+ui();
+(async()=>{await loadBoundary();if(!rings)$('unverified').hidden=false;if(ready){if(rings&&!map.getSource('mask'))maskOutside();lockView()}await loadStreets()})();
+$('add').hidden=!new URLSearchParams(location.search).has('edit'); // field-collection mode: add ?edit to the address
+if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js');
+</script>
+</body>
+</html>

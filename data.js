@@ -1,0 +1,39 @@
+// SAMPLE DATA: replace with what you verify on the ground in Kariakoo.
+// Set sample:false on each entry once it has been checked.
+window.CONFIG = {
+  center: [39.27493, -6.81967],            // Kariakoo Market [lon, lat]
+  bbox: [-6.828, 39.266, -6.812, 39.283],  // south, west, north, east
+  whatsapp: ""                             // your number for "Report a change", e.g. "255712345678"
+};
+
+window.CATEGORIES = {
+  shoes:       { color:"#c2410c", sw:"Viatu",            en:"Shoes",          fr:"Chaussures",      words:["sneakers","sandals","souliers","raba","ndala"] },
+  clothes:     { color:"#7c3aed", sw:"Nguo",             en:"Clothes",        fr:"Vêtements",       words:["shirts","dresses","suits","habits","mavazi"] },
+  mtumba:      { color:"#047857", sw:"Mitumba",          en:"Used clothes",   fr:"Friperie",        words:["mtumba","second hand","habits usagés"] },
+  electronics: { color:"#1d4ed8", sw:"Vifaa vya umeme",  en:"Electronics",    fr:"Électronique",    words:["phones","simu","téléphones","tv","radio"] },
+  utensils:    { color:"#b45309", sw:"Vyombo",           en:"Utensils",       fr:"Ustensiles",      words:["kitchen","sufuria","casseroles","cuisine","household"] },
+  fabrics:     { color:"#be185d", sw:"Vitambaa",         en:"Fabrics",        fr:"Tissus",          words:["kitenge","khanga","pagne","cloth"] }
+};
+
+// names: spellings to match against OpenStreetMap street names (normalised).
+// Add aliases you see in streets.json / the unmatched report. Do not guess commodities.
+window.STREETS = [
+  { names:["congo","kongo"],                 cats:["clothes","shoes","fabrics"], sample:true },
+  { names:["aggrey","agrey"],                cats:["shoes","clothes"],           sample:true },
+  { names:["sikukuu","sukukuu"],             cats:["electronics"],               sample:true },
+  { names:["msimbazi"],                      cats:["electronics","utensils"],    sample:true },
+  { names:["narungombe","narung ombe"],     cats:["clothes"],                   sample:true },
+  { names:["nyamwezi"],                      cats:["utensils"],                  sample:true },
+  { names:["mchikichi","mchikichini"],       cats:["mtumba"],                    sample:true },
+  { names:["uhuru"],                         cats:["fabrics"],                   sample:true },
+  { names:["lumumba"],                       cats:["clothes","fabrics"],         sample:true },
+  { names:["swahili"],                       cats:["clothes"],                   sample:true }
+];
+
+// A place is either {lat, lon} or a corner of two streets {corner:["aggrey","congo"]}.
+// Optional fields: floor, shops ("10-30"), note ("2nd floor, shops 10 to 30"), phone.
+window.PLACES = [
+  { name:"Sample Building A", corner:["aggrey","congo"],       floor:"1", shops:"", note:"", cats:["shoes"],       sample:true },
+  { name:"Sample Building B", corner:["sikukuu","mkunguni"],   floor:"2", shops:"", note:"", cats:["electronics"], sample:true },
+  { name:"Sample Building C", corner:["nyamwezi","tandamti"],  floor:"G", shops:"", note:"", cats:["utensils"],    sample:true }
+];
