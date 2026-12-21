@@ -10,6 +10,11 @@ window.CONFIG = {
     tileSize: 256,
     maxzoom: 19,
     attribution: 'Imagery © Esri, Maxar, Earthstar Geographics, and the GIS User Community'
+  },
+  // Basemap POI filtering (MapLibre/OSM style class names). Kept landmarks show; commerce/food/brand POIs are hidden.
+  poi: {
+    keep: ['bus','railway','airport','ferry','hospital','clinic','pharmacy','doctors','dentist','school','college','university','kindergarten','library','place_of_worship','mosque','church','cathedral','police','fire_station','post_office','town_hall','government','embassy','bank','atm','hotel','lodging','park','cemetery','toilet','parking','fuel'],
+    hide: ['shop','supermarket','convenience','clothes','fashion','shoes','jewelry','beauty','hairdresser','electronics','mobile_phone','computer','furniture','hardware','car','car_repair','bicycle','butcher','bakery','greengrocer','alcohol','florist','optician','books','gift','stationery','department_store','mall','marketplace','restaurant','fast_food','cafe','bar','pub','nightclub','ice_cream','food_court','beer','alcohol_shop','brand','commercial']
   }
 };
 

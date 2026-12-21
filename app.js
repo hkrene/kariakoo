@@ -1,13 +1,14 @@
 const T={
- sw:{search:"Tafuta viatu, mtaa, jengo…",go:"Nipeleke",gmaps:"Google Maps",report:"Ripoti mabadiliko",sample:"Data ya mfano, haijathibitishwa.",noinfo:"Bado hakuna taarifa za bidhaa.",street:"Mtaa",building:"Jengo",floor:"Ghorofa",shops:"Maduka",none:"Hakuna matokeo",loading:"Inapakia mitaa…",fail:"Imeshindikana kupakia mitaa. Gusa hapa kujaribu tena.",fromMarket:"Uko mbali au eneo lako halipatikani: njia inaanzia Soko la Kariakoo.",walk:"kwa miguu",min:"dak",routing:"Inatafuta njia…",noroute:"Njia haikupatikana. Jaribu Google Maps.",tapAdd:"Gusa ramani mahali pa jengo",copy:"Nakili",copied:"Imenakiliwa",near:"Uko nje ya soko la Kariakoo",mapfail:"Ramani ya nyuma haipatikani, nimetumia ramani mbadala.",nogeom:"Maumbo ya mitaa hayajapakiwa: orodha pekee, bila ramani.",outside:"Hapa ni nje ya soko",leaves:"Sehemu ya njia hii iko nje ya soko.",prov:"Mpaka unaonyeshwa ni wa makadirio (Kata ya Kariakoo, OSM) — si rasmi. Utabadilishwa ukithibitishwa.",offline:"Huna mtandao. Ramani ya msingi inaweza kosa vigae visivyohifadhiwa.",mapMode:"Ramani",satMode:"Setilaiti",layers:"Tabaka",satfail:"Picha za setilaiti hazipatikani. Nimerudi kwenye ramani.",showColors:"Onyesha rangi za aina",share:"Sambaza",explore:"Chunguza Kariakoo",exploreHint:"Tafuta unachohitaji au chagua aina.",popular:"Mitaa inayojulikana",helpVerify:"Saidia kuthibitisha",directions:"Maelekezo",end:"Maliza",fit:"Onyesha soko lote",locating:"Inatafuta eneo…",locUnavailable:"Eneo halipatikani",close:"Funga"},
- en:{search:"Search shoes, street, building…",go:"Take me there",gmaps:"Google Maps",report:"Report a change",sample:"Sample data, not verified.",noinfo:"No commodity information yet.",street:"Street",building:"Building",floor:"Floor",shops:"Shops",none:"No results",loading:"Loading streets…",fail:"Could not load streets. Tap here to retry.",fromMarket:"You are far away or your location is unavailable: route starts at Kariakoo Market.",walk:"on foot",min:"min",routing:"Finding route…",noroute:"No route found. Try Google Maps.",tapAdd:"Tap the map where the building is",copy:"Copy",copied:"Copied",near:"You are outside Kariakoo market",mapfail:"Main map background unavailable, using a backup map.",nogeom:"Street shapes did not load: list only, no map highlight.",outside:"That is outside the market",leaves:"Part of this route goes outside the market.",prov:"Boundary shown is approximate (OSM Kariakoo ward, not official). It will be replaced with a confirmed trading-area outline.",offline:"You are offline. The basemap may be missing tiles that were not cached.",mapMode:"Map",satMode:"Satellite",layers:"Layers",satfail:"Satellite imagery unavailable. Switched back to map.",showColors:"Show category colours on streets",share:"Share",explore:"Explore Kariakoo",exploreHint:"Search for what you need or pick a category.",popular:"Known streets",helpVerify:"Help us verify",directions:"Directions",end:"End",fit:"Fit market",locating:"Locating…",locUnavailable:"Location unavailable",close:"Close"},
- fr:{search:"Chercher chaussures, rue, bâtiment…",go:"M'y emmener",gmaps:"Google Maps",report:"Signaler un changement",sample:"Données d'exemple, non vérifiées.",noinfo:"Pas encore d'informations sur les produits.",street:"Rue",building:"Bâtiment",floor:"Étage",shops:"Boutiques",none:"Aucun résultat",loading:"Chargement des rues…",fail:"Rues non chargées. Touchez ici pour réessayer.",fromMarket:"Vous êtes loin ou votre position est indisponible : l'itinéraire part du marché de Kariakoo.",walk:"à pied",min:"min",routing:"Recherche de l'itinéraire…",noroute:"Aucun itinéraire. Essayez Google Maps.",tapAdd:"Touchez la carte à l'emplacement du bâtiment",copy:"Copier",copied:"Copié",near:"Vous êtes hors du marché de Kariakoo",mapfail:"Fond de carte indisponible, carte de secours utilisée.",nogeom:"Les tracés des rues n'ont pas chargé : liste seulement, sans carte.",outside:"Cet endroit est hors du marché",leaves:"Une partie de l'itinéraire sort du marché.",prov:"La limite affichée est approximative (quartier Kariakoo OSM, non officiel). Elle sera remplacée par un contour confirmé de la zone marchande.",offline:"Vous êtes hors ligne. Le fond de carte peut manquer de tuiles non mises en cache.",mapMode:"Plan",satMode:"Satellite",layers:"Couches",satfail:"Imagerie satellite indisponible. Retour au plan.",showColors:"Afficher les couleurs des catégories sur les rues",share:"Partager",explore:"Explorer Kariakoo",exploreHint:"Cherchez ce qu'il vous faut ou choisissez une catégorie.",popular:"Rues connues",helpVerify:"Aidez-nous à vérifier",directions:"Itinéraire",end:"Terminer",fit:"Voir tout le marché",locating:"Localisation…",locUnavailable:"Position indisponible",close:"Fermer"}
+ sw:{search:"Tafuta viatu, mtaa, jengo…",go:"Nipeleke",gmaps:"Google Maps",report:"Ripoti mabadiliko",sample:"Data ya mfano, haijathibitishwa.",noinfo:"Bado hakuna taarifa za bidhaa.",street:"Mtaa",building:"Jengo",floor:"Ghorofa",shops:"Maduka",none:"Hakuna matokeo",loading:"Inapakia mitaa…",fail:"Imeshindikana kupakia mitaa. Gusa hapa kujaribu tena.",fromMarket:"Uko mbali au eneo lako halipatikani: njia inaanzia Soko la Kariakoo.",walk:"kwa miguu",min:"dak",routing:"Inatafuta njia…",noroute:"Njia haikupatikana. Jaribu Google Maps.",tapAdd:"Gusa ramani mahali pa jengo",copy:"Nakili",copied:"Imenakiliwa",near:"Uko nje ya soko la Kariakoo",mapfail:"Ramani ya nyuma haipatikani, nimetumia ramani mbadala.",nogeom:"Maumbo ya mitaa hayajapakiwa: orodha pekee, bila ramani.",outside:"Hapa ni nje ya soko",leaves:"Sehemu ya njia hii iko nje ya soko.",prov:"Mpaka unaonyeshwa ni wa makadirio (Kata ya Kariakoo, OSM) — si rasmi. Utabadilishwa ukithibitishwa.",offline:"Huna mtandao. Ramani ya msingi inaweza kosa vigae visivyohifadhiwa.",mapMode:"Ramani",satMode:"Setilaiti",layers:"Tabaka",satfail:"Picha za setilaiti hazipatikani. Nimerudi kwenye ramani.",showColors:"Onyesha rangi za aina",share:"Sambaza",explore:"Chunguza Kariakoo",exploreHint:"Tafuta unachohitaji au chagua aina.",popular:"Mitaa inayojulikana",helpVerify:"Saidia kuthibitisha",directions:"Maelekezo",end:"Maliza",fit:"Onyesha soko lote",locating:"Inatafuta eneo…",locUnavailable:"Eneo halipatikani",close:"Funga",approx:"Mpaka wa makadirio",provShort:"Mpaka wa makadirio (si rasmi)"},
+ en:{search:"Search shoes, street, building…",go:"Take me there",gmaps:"Google Maps",report:"Report a change",sample:"Sample data, not verified.",noinfo:"No commodity information yet.",street:"Street",building:"Building",floor:"Floor",shops:"Shops",none:"No results",loading:"Loading streets…",fail:"Could not load streets. Tap here to retry.",fromMarket:"You are far away or your location is unavailable: route starts at Kariakoo Market.",walk:"on foot",min:"min",routing:"Finding route…",noroute:"No route found. Try Google Maps.",tapAdd:"Tap the map where the building is",copy:"Copy",copied:"Copied",near:"You are outside Kariakoo market",mapfail:"Main map background unavailable, using a backup map.",nogeom:"Street shapes did not load: list only, no map highlight.",outside:"That is outside the market",leaves:"Part of this route goes outside the market.",prov:"Boundary shown is approximate (OSM Kariakoo ward, not official). It will be replaced with a confirmed trading-area outline.",offline:"You are offline. The basemap may be missing tiles that were not cached.",mapMode:"Map",satMode:"Satellite",layers:"Layers",satfail:"Satellite imagery unavailable. Switched back to map.",showColors:"Show category colours on streets",share:"Share",explore:"Explore Kariakoo",exploreHint:"Search for what you need or pick a category.",popular:"Known streets",helpVerify:"Help us verify",directions:"Directions",end:"End",fit:"Fit market",locating:"Locating…",locUnavailable:"Location unavailable",close:"Close",approx:"Approximate boundary",provShort:"Approximate boundary (not official)"},
+ fr:{search:"Chercher chaussures, rue, bâtiment…",go:"M'y emmener",gmaps:"Google Maps",report:"Signaler un changement",sample:"Données d'exemple, non vérifiées.",noinfo:"Pas encore d'informations sur les produits.",street:"Rue",building:"Bâtiment",floor:"Étage",shops:"Boutiques",none:"Aucun résultat",loading:"Chargement des rues…",fail:"Rues non chargées. Touchez ici pour réessayer.",fromMarket:"Vous êtes loin ou votre position est indisponible : l'itinéraire part du marché de Kariakoo.",walk:"à pied",min:"min",routing:"Recherche de l'itinéraire…",noroute:"Aucun itinéraire. Essayez Google Maps.",tapAdd:"Touchez la carte à l'emplacement du bâtiment",copy:"Copier",copied:"Copié",near:"Vous êtes hors du marché de Kariakoo",mapfail:"Fond de carte indisponible, carte de secours utilisée.",nogeom:"Les tracés des rues n'ont pas chargé : liste seulement, sans carte.",outside:"Cet endroit est hors du marché",leaves:"Une partie de l'itinéraire sort du marché.",prov:"La limite affichée est approximative (quartier Kariakoo OSM, non officiel). Elle sera remplacée par un contour confirmé de la zone marchande.",offline:"Vous êtes hors ligne. Le fond de carte peut manquer de tuiles non mises en cache.",mapMode:"Plan",satMode:"Satellite",layers:"Couches",satfail:"Imagerie satellite indisponible. Retour au plan.",showColors:"Afficher les couleurs des catégories sur les rues",share:"Partager",explore:"Explorer Kariakoo",exploreHint:"Cherchez ce qu'il vous faut ou choisissez une catégorie.",popular:"Rues connues",helpVerify:"Aidez-nous à vérifier",directions:"Itinéraire",end:"Terminer",fit:"Voir tout le marché",locating:"Localisation…",locUnavailable:"Position indisponible",close:"Fermer",approx:"Limite approximative",provShort:"Limite approximative (non officiel)"}
 };
 const $=id=>document.getElementById(id);
 const store={get(k){try{return localStorage.getItem(k)}catch{return null}},set(k,v){try{localStorage.setItem(k,v)}catch{}}};
 let lang=store.get('lang')||'sw', filter=null, items=[], fuse, current=null, adding=false, pos=null, ready=false, pending=false;
 let satOn = store.get('sat')==='1';
 let showStreetColors = store.get('streetColors')!=='0';
+let hiddenBaseLayers = []; // {id, visibility} hidden while satellite is on
 function applyTheme(){
   const t=store.get('theme')||'auto';
   if(t==='light') document.documentElement.setAttribute('data-theme','light');
@@ -117,9 +118,85 @@ function ensureSatLayer(){
   map.setLayoutProperty('sat','visibility', satOn?'visible':'none');
 }
 
+function isOurLayer(id){
+  return ['mask','edge-line','edge-dots','sel','streets-casing','streets','route','places','sat'].includes(id);
+}
+function setBaseLayerVisibility(){
+  const layers = (map.getStyle()?.layers) || [];
+  if(satOn){
+    // hide/dim non-symbol basemap layers so satellite imagery is crisp; keep labels (symbols)
+    layers.forEach(l=>{
+      if(isOurLayer(l.id)) return;
+      if(l.type === 'symbol') {
+        // keep labels but boost readability on imagery
+        try{
+          map.setLayoutProperty(l.id,'visibility','visible');
+          if(l.layout && ('text-field' in (l.layout||{})) || l.type==='symbol'){
+            map.setPaintProperty(l.id,'text-halo-color','#111827');
+            map.setPaintProperty(l.id,'text-halo-width',1.2);
+            map.setPaintProperty(l.id,'text-color','#ffffff');
+          }
+        }catch{}
+        return;
+      }
+      // hide fill/fill-extrusion/line/background/raster/circle/heatmap/hillshade from basemap
+      try{
+        const prev = map.getLayoutProperty(l.id,'visibility') ?? 'visible';
+        const existing = hiddenBaseLayers.find(x=>x.id===l.id);
+        if(!existing) hiddenBaseLayers.push({id:l.id, visibility:prev});
+        map.setLayoutProperty(l.id,'visibility','none');
+      }catch{}
+    });
+  } else {
+    // restore
+    hiddenBaseLayers.forEach(h=>{ try{ if(map.getLayer(h.id)) map.setLayoutProperty(h.id,'visibility', h.visibility||'visible'); }catch{} });
+    hiddenBaseLayers = [];
+    // restore label paint best-effort by reloading style paint? avoid setStyle; just clear our overrides where possible
+    layers.forEach(l=>{
+      if(l.type!=='symbol' || isOurLayer(l.id)) return;
+      try{ map.setPaintProperty(l.id,'text-halo-color', l.paint?.['text-halo-color'] ?? '#ffffff'); }catch{}
+      try{ map.setPaintProperty(l.id,'text-halo-width', l.paint?.['text-halo-width'] ?? 1); }catch{}
+      try{ map.setPaintProperty(l.id,'text-color', l.paint?.['text-color'] ?? '#334155'); }catch{}
+    });
+  }
+}
+function applyPoiFilter(){
+  const cfg=(CONFIG.poi)||{};
+  const keep=new Set((cfg.keep||[]).map(s=>String(s).toLowerCase()));
+  const hide=new Set((cfg.hide||[]).map(s=>String(s).toLowerCase()));
+  const layers=(map.getStyle()?.layers)||[];
+  layers.forEach(l=>{
+    if(l.type!=='symbol' || isOurLayer(l.id)) return;
+    const lp=l.layout && l.layout['icon-image'];
+    const tf=l.layout && l.layout['text-field'];
+    // Only target POI-like symbol layers (have icon/text and are not road labels)
+    const id=(l.id||'').toLowerCase();
+    const sourceLayer = String(l['source-layer']||'').toLowerCase();
+    const looksPoi = sourceLayer.includes('poi') || sourceLayer.includes('place') || id.includes('poi') || id.includes('shop') || id.includes('amenity');
+    if(!looksPoi) return;
+    try{
+      // hide commercial POIs; keep landmark classes. If class is in keep -> visible, if in hide -> none, else if poi layer and unknown -> hide when clearly commercial? safer: hide icons where class in hide OR (is poi and not in keep and has icon)
+      const classExpr = ['downcase', ['coalesce', ['get','class'], ['get','category'], ['get','type'], ['get','subclass'], ['get','kind'], '']];
+      const keepExpr = ['in', classExpr, ['literal', Array.from(keep)]];
+      const hideExpr = ['in', classExpr, ['literal', Array.from(hide)]];
+      // Show only kept landmark POIs (and those with no class but likely landmarks? no - hide unknown POIs to avoid shop clutter)
+      const vis = ['case', keepExpr, 'visible', hideExpr, 'none', 'none'];
+      // apply to icon/text visibility via opacity to avoid fighting layout; use icon-opacity/text-opacity
+      if(lp!==undefined) map.setPaintProperty(l.id,'icon-opacity', ['case', keepExpr, 1, 0]);
+      if(tf!==undefined) {
+        // keep names for kept landmarks only
+        map.setPaintProperty(l.id,'text-opacity', ['case', keepExpr, 1, 0]);
+      }
+      // also collapse layout visibility for fully-hidden layers where possible
+      // (leave layout as-is; opacity handles it)
+    }catch{}
+  });
+}
+
 function applyBasemapMode(){
   if(!ready) return;
   ensureSatLayer();
+  // outside-the-market mask: never tint inside; darken outside only when satellite on
   if(map.getLayer('mask')) map.setPaintProperty('mask','fill-color', satOn?'#000000':'#ffffff');
   if(map.getLayer('mask')) map.setPaintProperty('mask','fill-opacity', satOn?0.35:0.38);
   // edge: dotted white with dark halo on satellite for visibility
@@ -128,21 +205,23 @@ function applyBasemapMode(){
   if(map.getLayer('edge-line')) map.setPaintProperty('edge-line','line-width', satOn?4:1.5);
   if(map.getLayer('edge-dots')) map.setPaintProperty('edge-dots','line-color', satOn?'#ffffff':'#14532d');
   if(map.getLayer('edge-dots')) map.setPaintProperty('edge-dots','line-width', satOn?6:6);
+  // Street casing should be thinner than the street line on satellite; keep readable.
   if(map.getLayer('streets-casing')){
     map.setPaintProperty('streets-casing','line-color', satOn?'#ffffff':'#ffffff');
-    map.setPaintProperty('streets-casing','line-width', ['case',['get','known'], 11, 6]);
+    map.setPaintProperty('streets-casing','line-width', satOn ? ['case',['get','known'], 9, 5] : ['case',['get','known'], 11, 6]);
     map.setPaintProperty('streets-casing','line-opacity', showStreetColors ? 0.95 : 0.0);
   }
   if(map.getLayer('streets')){
     map.setPaintProperty('streets','line-width', ['case',['get','known'], 7, 3]);
     map.setPaintProperty('streets','line-opacity', showStreetColors ? (satOn?1:0.85) : 0.0);
   }
-  // selected highlight remains visible
   if(map.getLayer('sel')) map.setPaintProperty('sel','line-opacity', satOn?0.95:0.9);
+  setBaseLayerVisibility();
+  applyPoiFilter();
 }
 
 function setup(){
-  const hadData = !!(items && items.length);
+  hiddenBaseLayers = []; // style may have reloaded
   if(rings && !map.getSource('mask')) maskOutside();
   if(!map.getSource('streets')){
     if(!ready) lockView();
@@ -206,6 +285,9 @@ async function loadStreets(){
   rawWays=data; status('');build(data);
 }
 
+function titleCaseName(s){
+  return String(s||'').replace(/\s+/g,' ').trim().replace(/\b([a-z])/g,(m,c)=>c.toUpperCase());
+}
 function build(ways){
   const baseKey=n=>norm(n).replace(/\b(street|road|avenue|mtaa|wa|barabara|ya)\b/g,'').replace(/[^a-z0-9& ]/g,' ').replace(/\s+/g,' ').trim();
   const ALIAS={agrey:'aggrey',kongo:'congo',narungombe:'narungombe','narung ombe':'narungombe',mchikichini:'mchikichi',sukukuu:'sikukuu'};
@@ -222,8 +304,10 @@ function build(ways){
   items=Object.values(byKey).map((e,i)=>{
     const d=STREETS.find(s=>s.names.some(a=>canon(a)===e.key||baseKey(a)===e.key));
     const all=e.lines.flat();
-    const extra=[...e.names].flatMap(n=>n.split(/[&\/]/).map(s=>s.trim()).filter(Boolean));
-    return {id:'s'+i,type:'street',name:e.name,key:e.key,lines:e.lines,all,cats:d?.cats||[],sample:d?.sample,at:all[Math.floor(all.length/2)],aliases:extra};
+    const extra=[...e.names].flatMap(n=>n.split(/[&\\/]/).map(s=>s.trim()).filter(Boolean));
+    const display = (d && d.display) ? d.display : titleCaseName(e.name);
+    const aliases = Array.from(new Set([...(d?.names||[]), ...extra, e.name, display].filter(Boolean)));
+    return {id:'s'+i,type:'street',name:display,key:e.key,lines:e.lines,all,cats:d?.cats||[],sample:d?.sample,at:all[Math.floor(all.length/2)],aliases};
   });
   PLACES.forEach((p,i)=>{
     let at=p.lat!=null?[p.lon,p.lat]:null;
@@ -255,25 +339,34 @@ function draw(){
 const catNames=i=>i.cats.map(c=>CATEGORIES[c][lang]).join(', ');
 function search(){
   const q=norm($('q').value.trim()), box=$('results');
-  if(!fuse){if(q||filter)status(tr('loading'));return}
-  if(!q&&!filter){box.hidden=true;$('q').setAttribute('aria-expanded','false');return}
+  if(!fuse){if(q||filter)status(tr('loading'));setSearchOpen(false);return}
+  if(!q&&!filter){box.hidden=true;$('q').setAttribute('aria-expanded','false');setSearchOpen(false);box.replaceChildren();return}
   let list=q?fuse.search(q).map(r=>r.item):items;
   if(filter)list=list.filter(i=>i.cats.includes(filter));
-  box.replaceChildren(...list.slice(0,12).map(i=>{
-    const b=btn(i.name,()=>select(i));
-    b.setAttribute('role','option');
-    b.append(el('small',tr(i.type==='street'?'street':'building')+(i.cats.length?' · '+catNames(i):'')));
-    return b;
-  }));
-  if(!list.length)box.append(el('small',tr('none')));
-  box.hidden=false;$('q').setAttribute('aria-expanded','true');
+  const out=list.slice(0,q?10:8);
+  box.hidden=false;$('q').setAttribute('aria-expanded','true'); setSearchOpen(true);
+  box.replaceChildren();
+  if(!out.length){box.append(el('div',tr('none'),'empty'));return}
+  out.forEach(i=>{
+    const b=el('button'); b.type='button'; b.setAttribute('role','option');
+    b.setAttribute('aria-selected', current && current.id===i.id ? 'true':'false');
+    const c=i.cats[0]?CATEGORIES[i.cats[0]]:null;
+    const icon=el('span',(c? (c[lang]||'')[0] || '•':'•'),'r-icon'); icon.style.background=c?c.color:'#5d6b62';
+    const body=el('div',null,'r-body');
+    const label=tr(i.type==='street'?'street':'building');
+    const desc=(i.cats.length?i.cats.map(k=>CATEGORIES[k][lang]).join(', '):tr('noinfo'));
+    body.append(el('div',i.name,'r-name'),el('small', label+' · '+desc));
+    b.append(icon,body);
+    b.onclick=()=>{ setSearchOpen(false); select(i); };
+    box.append(b);
+  });
 }
 
 function open(...nodes){$('body').replaceChildren(...nodes);$('sheet').hidden=false;$('tools').hidden=innerWidth<760;status('')}
 function close(){try{ if((location.hash||'').startsWith('#s=')) history.replaceState(null,'',location.pathname+location.search);}catch{}
   $('sheet').hidden=true;$('tools').hidden=false;current=null;if(ready){map.getSource('sel').setData(empty);map.getSource('route').setData(empty)}}
 
-function select(i, pushHash=true){
+function select(i, pushHash=true){ setSearchOpen(false);
   if(!i)return;
   current=i;$('results').hidden=true;$('q').blur();
   if(pushHash){ try{ location.hash = '#s='+encodeURIComponent(i.id); }catch{} }
@@ -453,18 +546,36 @@ function setAdding(v){adding=v;$('add').setAttribute('aria-pressed',v);status(v?
 function ui(){
   document.documentElement.lang=lang;
   $('q').placeholder=tr('search');$('q').setAttribute('aria-label',tr('search'));
-  $('lang').textContent=lang.toUpperCase();$('lang').title='Language';$('unverified').textContent=tr('prov');$('offline').textContent=tr('offline');
-  $('add').setAttribute('aria-label',tr('tapAdd'));$('me').setAttribute('aria-label','GPS');$('close').setAttribute('aria-label',tr('close')); $('fit').setAttribute('aria-label',tr('fit')); $('fit').title=tr('fit');
+  $('lang').textContent=lang.toUpperCase();$('lang').title='Language';$('offline').textContent=tr('offline');
+  const bp=$('boundaryPillText'); if(bp) bp.textContent=tr('provShort');
+  const bc=$('boundaryCardText'); if(bc) bc.textContent=tr('prov');
+  const bclose=$('boundaryClose'); if(bclose){ bclose.setAttribute('aria-label',tr('close')); bclose.title=tr('close'); }
+  $('add').setAttribute('aria-label',tr('tapAdd')); $('add').title=tr('tapAdd');
+  $('me').setAttribute('aria-label',tr('locating').replace('…','') || 'My location'); $('me').title=tr('locUnavailable').includes('unavailable') ? 'My location' : $('me').title;
+  // better explicit labels
+  $('me').setAttribute('aria-label', lang==='sw'?'Eneo langu': lang==='fr'?'Ma position':'My location');
+  $('me').title=$('me').getAttribute('aria-label');
+  $('close').setAttribute('aria-label',tr('close')); $('fit').setAttribute('aria-label',tr('fit')); $('fit').title=tr('fit');
+  $('layersBtn').setAttribute('aria-label',tr('layers')); $('layersBtn').title=tr('layers');
   syncLayersUi();
   $('chips').replaceChildren(...Object.entries(CATEGORIES).map(([k,c])=>{
     const b=btn(c[lang],()=>{filter=filter===k?null:k;close();ui();if(fuse)draw();search()},'chip');
     const d=el('span',null,'dot');d.style.background=c.color;b.prepend(d);
-    b.setAttribute('aria-pressed',filter===k);return b;
+    const check=el('span','✓','chip-check'); check.setAttribute('aria-hidden','true'); b.append(check);
+    b.setAttribute('aria-pressed',filter===k);
+    if(filter===k){ b.style.background=c.color; b.style.borderColor=c.color; b.style.color='#fff'; }
+    else { b.style.background=''; b.style.borderColor=''; b.style.color=''; }
+    return b;
   }));
 }
-$('q').oninput=search;$('q').onfocus=()=>{close();search()};
+function setSearchOpen(open){
+  document.body.classList.toggle('search-open', !!open);
+  if(!open){ $('results').hidden=true; $('q').setAttribute('aria-expanded','false'); }
+}
+$('q').oninput=()=>{ search(); };
+$('q').onfocus=()=>{ close(); search(); };
 $('q').onkeydown=e=>{
-  if(e.key==='Escape'){ $('q').value=''; $('results').hidden=true; $('q').setAttribute('aria-expanded','false'); return; }
+  if(e.key==='Escape'){ $('q').value=''; setSearchOpen(false); $('q').blur(); return; }
   if(e.key==='ArrowDown'){ const first=document.querySelector('#results button'); if(first){ e.preventDefault(); first.focus(); } }
 };
 document.addEventListener('keydown',e=>{
@@ -475,7 +586,7 @@ $('results').addEventListener('keydown',e=>{
   const i=btns.indexOf(document.activeElement);
   if(e.key==='ArrowDown' && i>=0){ e.preventDefault(); (btns[i+1]||btns[0]).focus(); }
   if(e.key==='ArrowUp' && i>=0){ e.preventDefault(); (btns[i-1]||$('q')).focus(); }
-  if(e.key==='Escape'){ $('results').hidden=true; $('q').focus(); }
+  if(e.key==='Escape'){ setSearchOpen(false); $('q').focus(); }
 });
 function setLang(next){ lang=next; store.set('lang',lang); ui(); if(current) select(current,false); search(); closeLangMenu(); }
 function openLangMenu(){ const m=$('langMenu'); if(!m) return; m.hidden=false; $('lang').setAttribute('aria-expanded','true'); }
@@ -523,6 +634,9 @@ function openFromHash(){
 }
 window.addEventListener('hashchange', ()=>{ if(items.length) openFromHash(); });
 
-(async()=>{await loadBoundary();$('unverified').hidden=false;if(ready){if(rings&&!map.getSource('mask'))maskOutside();lockView()}await loadStreets(); openFromHash();})();
+$('boundaryPill').onclick=()=>{ const c=$('boundaryCard'); const open=c.hidden; c.hidden=!open; $('boundaryPill').setAttribute('aria-expanded', String(open)); };
+$('boundaryClose').onclick=()=>{ $('boundaryCard').hidden=true; $('boundaryPill').setAttribute('aria-expanded','false'); $('boundaryPill').focus(); };
+
+(async()=>{await loadBoundary();$('boundaryPill').hidden=false;if(ready){if(rings&&!map.getSource('mask'))maskOutside();lockView()}await loadStreets(); openFromHash();})();
 $('add').hidden=!new URLSearchParams(location.search).has('edit'); // field-collection mode: add ?edit to the address
 if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js');

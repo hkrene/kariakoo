@@ -26,16 +26,21 @@
     </div>
     <button id="hc" aria-pressed="false" aria-label="High contrast">☀</button>
   </div>
-  <div id="chips" role="group" aria-label="Categories"></div>
-  <div id="offline" class="warn" hidden></div>
-  <div id="unverified" class="warn" hidden></div>
+  <div id="chipsWrap"><div id="chips" role="group" aria-label="Categories"></div><div class="chips-fade" aria-hidden="true"></div></div>
+  <div id="offline" class="notice" hidden></div>
   <div id="results" role="listbox" hidden></div>
 </div>
 <div id="tools">
-  <button id="layersBtn" aria-pressed="false" aria-label="Layers">▦</button>
-  <button id="fit" aria-label="Fit market">⌖</button>
-  <button id="add" aria-pressed="false">＋</button>
-  <button id="me">◎</button>
+  <button id="layersBtn" aria-pressed="false" aria-label="Layers" title="Layers">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3 8l9 5 9-5-9-5Z"/><path d="m3 13 9 5 9-5"/><path d="m3 18 9 5 9-5"/></svg>
+  </button>
+  <button id="fit" aria-label="Fit market" title="Fit market">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2" fill="currentColor" stroke="none"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>
+  </button>
+  <button id="add" aria-pressed="false" aria-label="Add" title="Add">＋</button>
+  <button id="me" aria-label="My location" title="My location">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.4-6-10a6 6 0 1 1 12 0c0 4.6-6 10-6 10Z"/><circle cx="12" cy="11" r="2.5"/></svg>
+  </button>
 </div>
 <div id="layersCard" class="layers-card" hidden>
   <h3 id="layersTitle">Layers</h3>
@@ -52,6 +57,14 @@
     <button id="themeDark" class="layer-choice" aria-pressed="false">Dark</button>
   </div>
   <div class="legend-note" id="layersNote"></div>
+</div>
+<button id="boundaryPill" class="boundary-pill" aria-expanded="false" aria-controls="boundaryCard">
+  <span class="info-dot" aria-hidden="true">i</span>
+  <span id="boundaryPillText"></span>
+</button>
+<div id="boundaryCard" class="boundary-card" hidden role="dialog" aria-label="Boundary info">
+  <p id="boundaryCardText"></p>
+  <button id="boundaryClose" class="boundary-close">✕</button>
 </div>
 <div id="status" role="status" hidden></div>
 <section id="sheet" aria-label="Details" hidden>
