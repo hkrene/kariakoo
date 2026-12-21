@@ -34,6 +34,14 @@ Works on Netlify, Vercel, or GitHub Pages (static files, no build step).
 - GPS (`Nipeleke` / locate) and the service worker need HTTPS (localhost is also allowed).
 - After first load, the app shell/data can work offline; basemap tiles may be missing if not cached.
 
+## Design tokens / UI notes
+
+- Brand: deep green `#14532d` (primary/actions), accent yellow `#facc15` (selection/highlight).
+- Surfaces/text use CSS tokens in `styles.css` (`--surface`, `--surface-raised`, `--ink`, `--muted`, `--line`) with light defaults and dark overrides (`prefers-color-scheme: dark` + manual `[data-theme="dark|light"]`).
+- Warning tokens: light `--warn-bg:#fef3c7`, `--warn-text:#78350f`, `--warn-border:#d97706`; dark `--warn-bg:#3b2f0b`, `--warn-text:#fde68a`, `--warn-border:#a16207` (WCAG AA contrast).
+- Map/Satellite toggle is config-driven (`CONFIG.satellite` in `data.js`) and remembers choice in localStorage; satellite tiles are not cached by the service worker.
+- Basemap POI filtering is configurable via `CONFIG.poi.keep/hide` in `data.js`.
+
 ## Data (edit `data.js`)
 
 - `STREETS`: what each street sells. `PLACES`: buildings.

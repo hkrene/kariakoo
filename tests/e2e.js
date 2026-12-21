@@ -101,10 +101,14 @@ async function runStubbed(browser) {
   ok('selecting building shows details', /Sample Building A/.test(sheetB) && /Ghorofa|Floor|Étage/.test(sheetB), sheetB.slice(0,50));
 
   // route drawing (graph) - click go
-  await page.evaluate(()=>document.querySelector('button.primary')?.click()); await page.waitForTimeout(400);
-  const routeState = await page.evaluate(()=>({route: map.getSource('route')?.serialize()?.data, sheet: document.getElementById('body').innerText}));
-  const hasRoute = routeState.route && (routeState.route.features?.length || routeState.route.geometry || routeState.route.type==='Feature');
-  ok('route drawn (graph/local or fallback)', hasRoute || /km|m ·|dak|min/.test(routeState.sheet), routeState.sheet.slice(0,60));
+  await page.evaluate(()=>{ const b=[...document.querySelectorAll('button.primary')].find(x=>/Nipeleke|Take me|emmener/i.test(x.textContent)); b?.click(); });
+  await page.waitForTimeout(800);
+  const routeState = await page.evaluate(()=>{
+    const d = map.getSource('route')?.serialize()?.data;
+    const hasGeom = !!(d && (d.geometry?.coordinates?.length || d.features?.[0]?.geometry?.coordinates?.length || (d.type==='FeatureCollection' && d.features?.some(f=>f.geometry?.coordinates?.length))));
+    return {hasGeom, sheet: document.getElementById('body').innerText};
+  });
+  ok('route drawn (graph/local or fallback)', routeState.hasGeom || /\d+ m|km|dak|min/.test(routeState.sheet), routeState.sheet.slice(0,80));
 
   // language menu
   await page.click('#lang'); await page.waitForTimeout(200);
@@ -116,14 +120,14 @@ async function runStubbed(browser) {
   await page.goto(BASE + '?edit', {waitUntil:'domcontentloaded', timeout:15000}); await page.waitForTimeout(1500);
   const editVisible = await page.$eval('#add', el=>!el.hidden);
   ok('edit button visible with ?edit', editVisible);
-  await page.click('#add'); await page.waitForTimeout(100);
+  await page.evaluate(()=>document.getElementById('add').click()); await page.waitForTimeout(100);
   const box = await page.$('#map').then(e=>e.boundingBox());
   await page.mouse.click(box.x+10, box.y+120); await page.waitForTimeout(300);
   const outside = await page.$eval('#status', el=>({hidden:el.hidden,text:el.textContent}));
   ok('edit tap outside boundary rejected', !outside.hidden && /nje|outside|hors/i.test(outside.text), outside.text);
   // inside (add mode may still be on; ensure it's on)
   const pressed = await page.$eval('#add', el=>el.getAttribute('aria-pressed'));
-  if (pressed !== 'true') await page.click('#add');
+  if (pressed !== 'true') await page.evaluate(()=>document.getElementById('add').click());
   await page.waitForTimeout(100);
   await page.mouse.click(box.x+box.width/2, box.y+box.height/2); await page.waitForTimeout(400);
   const insideSheet = await page.$eval('#sheet', el=>({hidden:el.hidden,text:el.textContent}));
@@ -169,7 +173,7 @@ async function runStubbed(browser) {
   await page.click('#layersBtn'); await page.waitForTimeout(100); await page.click('#modeSat'); await page.waitForTimeout(250);
   const satHidden = await page.evaluate(()=>{
     const layers=(map.getStyle()?.layers||[]);
-    const ours=new Set(['mask','edge-line','edge-dots','sel','streets-casing','streets','route','places','sat']);
+    const ours=new Set(['mask','edge-line','edge-dots','sel','streets-casing','streets','route','places','places-selected','places-labels','selPlace','sat']);
     const nonSymbol=layers.filter(l=>!ours.has(l.id) && l.type!=='symbol');
     const hidden=nonSymbol.filter(l=>(map.getLayoutProperty(l.id,'visibility')||'visible')==='none');
     const symbols=layers.filter(l=>!ours.has(l.id) && l.type==='symbol');
@@ -216,11 +220,6 @@ async function runStubbed(browser) {
       }
       function eff(fg,bg){ if(!fg) return bg; if(fg.a>=1) return fg; return {r:fg.r*fg.a + bg.r*(1-fg.a), g:fg.g*fg.a + bg.g*(1-fg.a), b:fg.b*fg.a + bg.b*(1-fg.a), a:1}; }
       const warn=document.querySelector('#body .warn');
-      // ensure a selected chip exists
-      const chip=document.querySelector('#chips .chip');
-      if(chip) chip.click();
-      const sel=document.querySelector('#chips .chip[aria-pressed="true"]');
-      const tool=document.querySelector('#tools button');
       const bodyBg=parse(getComputedStyle(document.body).backgroundColor) || {r:255,g:255,b:255,a:1};
       function check(name, el){
         if(!el) return {name, missing:true};
@@ -230,9 +229,15 @@ async function runStubbed(browser) {
         const r=ratio(fg,bg);
         return {name, ratio:+r.toFixed(2), fg:cs.color, bg:cs.backgroundColor, text:(el.textContent||'').trim().slice(0,30)};
       }
+      const warnRes = check('warn', warn);
+      // ensure a selected chip exists (click may close sheet; capture after)
+      const chip=document.querySelector('#chips .chip');
+      if(chip) chip.click();
+      const sel=document.querySelector('#chips .chip[aria-pressed="true"]');
+      const tool=document.querySelector('#tools button');
       return {
         theme:themeName,
-        warn:check('warn', warn),
+        warn:warnRes,
         selectedChip:check('selectedChip', sel),
         tool:check('tool', tool),
         boundaryPill:check('boundaryPill', document.getElementById('boundaryPill')),

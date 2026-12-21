@@ -19,12 +19,12 @@ window.CONFIG = {
 };
 
 window.CATEGORIES = {
-  shoes:       { color:"#c2410c", sw:"Viatu",            en:"Shoes",          fr:"Chaussures",      words:["sneakers","sandals","souliers","raba","ndala"] },
-  clothes:     { color:"#7c3aed", sw:"Nguo",             en:"Clothes",        fr:"Vêtements",       words:["shirts","dresses","suits","habits","mavazi"] },
-  mtumba:      { color:"#047857", sw:"Mitumba",          en:"Used clothes",   fr:"Friperie",        words:["mtumba","second hand","habits usagés"] },
-  electronics: { color:"#1d4ed8", sw:"Vifaa vya umeme",  en:"Electronics",    fr:"Électronique",    words:["phones","simu","téléphones","tv","radio"] },
-  utensils:    { color:"#b45309", sw:"Vyombo",           en:"Utensils",       fr:"Ustensiles",      words:["kitchen","sufuria","casseroles","cuisine","household"] },
-  fabrics:     { color:"#be185d", sw:"Vitambaa",         en:"Fabrics",        fr:"Tissus",          words:["kitenge","khanga","pagne","cloth"] }
+  shoes:       { color:"#c2410c", icon:"👟", sw:"Viatu",            en:"Shoes",          fr:"Chaussures",      words:["sneakers","sandals","souliers","raba","ndala"] },
+  clothes:     { color:"#7c3aed", icon:"👕", sw:"Nguo",             en:"Clothes",        fr:"Vêtements",       words:["shirts","dresses","suits","habits","mavazi"] },
+  mtumba:      { color:"#047857", icon:"🧺", sw:"Mitumba",          en:"Used clothes",   fr:"Friperie",        words:["mtumba","second hand","habits usagés"] },
+  electronics: { color:"#1d4ed8", icon:"🔌", sw:"Vifaa vya umeme",  en:"Electronics",    fr:"Électronique",    words:["phones","simu","téléphones","tv","radio"] },
+  utensils:    { color:"#b45309", icon:"🍲", sw:"Vyombo",           en:"Utensils",       fr:"Ustensiles",      words:["kitchen","sufuria","casseroles","cuisine","household"] },
+  fabrics:     { color:"#be185d", icon:"🧵", sw:"Vitambaa",         en:"Fabrics",        fr:"Tissus",          words:["kitenge","khanga","pagne","cloth"] }
 };
 
 // names: spellings to match against OpenStreetMap street names (normalised).

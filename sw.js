@@ -1,5 +1,5 @@
 // Network first, cached copy when offline
-const C='kariakoo-v10';
+const C='kariakoo-v11';
 const HOSTS=[location.host,'unpkg.com','tiles.openfreemap.org'];
 self.addEventListener('install',e=>{self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
