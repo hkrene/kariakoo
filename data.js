@@ -33,7 +33,7 @@ window.STREETS = [
 // A place is either {lat, lon} or a corner of two streets {corner:["aggrey","congo"]}.
 // Optional fields: floor, shops ("10-30"), note ("2nd floor, shops 10 to 30"), phone.
 window.PLACES = [
-  { name:"Sample Building A", corner:["aggrey","congo"],       floor:"1", shops:"", note:"", cats:["shoes"],       sample:true },
-  { name:"Sample Building B", corner:["sikukuu","mkunguni"],   floor:"2", shops:"", note:"", cats:["electronics"], sample:true },
-  { name:"Sample Building C", corner:["nyamwezi","tandamti"],  floor:"G", shops:"", note:"", cats:["utensils"],    sample:true }
+  { name:"Sample Building A", corner:["congo","msimbazi"],    floor:"1", shops:"", note:"", cats:["shoes"],       sample:true },
+  { name:"Sample Building B", corner:["sikukuu","mkunguni"],  floor:"2", shops:"", note:"", cats:["electronics"], sample:true },
+  { name:"Sample Building C", corner:["nyamwezi","tandamti"], floor:"G", shops:"", note:"", cats:["utensils"],    sample:true }
 ];

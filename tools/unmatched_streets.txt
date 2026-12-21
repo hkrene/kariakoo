@@ -1,0 +1,55 @@
+Kariakoo street name match report
+Source: streets.json (OSM, bbox-clipped to ward boundary)
+Total unique streets (after merge): 41
+Matched to data.js entries: 10
+Unmatched (no commodity data): 31
+
+MATCHED (sample data, needs ground verification):
+- Agrey Street  [shoes|clothes]  (sample)
+- Congo street  [clothes|shoes|fabrics]  (sample)
+- Lumumba Street  [clothes|fabrics]  (sample)
+- Mchikichi Street  [mtumba]  (sample)
+- Msimbazi Street  [electronics|utensils]  (sample)
+- Narung'ombe Street  [clothes]  (sample)
+- Nyamwezi Street  [utensils]  (sample)
+- Sikukuu Street  [electronics]  (sample)
+- Swahili Street  [clothes]  (sample)
+- Uhuru Street  [fabrics]  (sample)
+
+UNMATCHED (commodities left empty on purpose):
+- Amani Street
+- Bibi Titi Mohamed Road
+- Bonde Street
+- Chui Street
+- Donge
+- Gogo Street
+- Jangwani Street
+- Kariakoo Street
+- Kibambawe Street
+- Kipata & Sukukuu Street
+- Kipata & Swahili Street
+- Kiungani Street
+- Likoma Street
+- Lindi & Livingstone Street
+- Mafia Street
+- Magila Street
+- Mahiwa Street
+- Masasi Street
+- Mkunguni Street
+- Muheza Street
+- Muhonda Street
+- Muhoro Street
+- Mzizima Street
+- Ndanda Street
+- Pemba Street
+- Raha Street
+- Simba Street
+- Somali Street
+- Sukuma Street
+- Tandamti Street
+- Ukami Street
+
+NOTES:
+- Merged as same street: Aggrey/Agrey, Congo/Kongo/Congo street, Mchikichi/Mchikichini, Swahili Road/Street, Nyamwezi Road/Street.
+- "Kipata & Sukukuu Street" and "Kipata & Swahili Street" are kept as their own entries (combined names in OSM); searching "Sukukuu" or "Swahili" also matches them via aliases.
+- Commodities are NOT guessed. Fill tools/streets_to_verify.csv on the ground, then update data.js.

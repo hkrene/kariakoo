@@ -7,6 +7,7 @@
 <title>Ramani Kariakoo</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg">
+<link rel="apple-touch-icon" href="icon-192.png">
 <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
 <style>
 :root{--ink:#17201b;--paper:#fff;--muted:#5d6b62;--line:#dfe5e1;--brand:#14532d;--accent:#facc15}
@@ -50,10 +51,11 @@ pre{background:#f1f5f2;padding:8px;border-radius:8px;white-space:pre-wrap;font-s
 <body>
 <div id="map"></div>
 <div id="top">
-  <div class="bar"><input id="q" type="search" autocomplete="off"><button id="lang"></button></div>
-  <div id="chips"></div>
+  <div class="bar"><input id="q" type="search" autocomplete="off" aria-autocomplete="list" aria-controls="results" aria-expanded="false"><button id="lang" aria-label="Language"></button></div>
+  <div id="chips" role="group" aria-label="Categories"></div>
+  <div id="offline" class="warn" hidden></div>
   <div id="unverified" class="warn" hidden></div>
-  <div id="results" hidden></div>
+  <div id="results" role="listbox" hidden></div>
 </div>
 <div id="tools"><button id="add" aria-pressed="false">＋</button><button id="me">◎</button></div>
 <div id="status" role="status" hidden></div>
@@ -64,9 +66,9 @@ pre{background:#f1f5f2;padding:8px;border-radius:8px;white-space:pre-wrap;font-s
 <script src="data.js"></script>
 <script>
 const T={
- sw:{search:"Tafuta viatu, mtaa, jengo…",go:"Nipeleke",gmaps:"Google Maps",report:"Ripoti mabadiliko",sample:"Data ya mfano, haijathibitishwa.",noinfo:"Bado hakuna taarifa za bidhaa.",street:"Mtaa",building:"Jengo",floor:"Ghorofa",none:"Hakuna matokeo",loading:"Inapakia mitaa…",fail:"Imeshindikana kupakia mitaa. Gusa hapa kujaribu tena.",fromMarket:"Uko mbali au eneo lako halipatikani: njia inaanzia Soko la Kariakoo.",walk:"kwa miguu",min:"dak",routing:"Inatafuta njia…",noroute:"Njia haikupatikana. Jaribu Google Maps.",tapAdd:"Gusa ramani mahali pa jengo",copy:"Nakili",copied:"Imenakiliwa",near:"Uko nje ya soko la Kariakoo",mapfail:"Ramani ya nyuma haipatikani, nimetumia ramani mbadala.",nogeom:"Maumbo ya mitaa hayajapakiwa: orodha pekee, bila ramani.",outside:"Hapa ni nje ya soko",leaves:"Sehemu ya njia hii iko nje ya soko.",prov:"Mipaka ya soko haijathibitishwa"},
- en:{search:"Search shoes, street, building…",go:"Take me there",gmaps:"Google Maps",report:"Report a change",sample:"Sample data, not verified.",noinfo:"No commodity information yet.",street:"Street",building:"Building",floor:"Floor",none:"No results",loading:"Loading streets…",fail:"Could not load streets. Tap here to retry.",fromMarket:"You are far away or your location is unavailable: route starts at Kariakoo Market.",walk:"on foot",min:"min",routing:"Finding route…",noroute:"No route found. Try Google Maps.",tapAdd:"Tap the map where the building is",copy:"Copy",copied:"Copied",near:"You are outside Kariakoo market",mapfail:"Main map background unavailable, using a backup map.",nogeom:"Street shapes did not load: list only, no map highlight.",outside:"That is outside the market",leaves:"Part of this route goes outside the market.",prov:"Market boundary not verified yet"},
- fr:{search:"Chercher chaussures, rue, bâtiment…",go:"M'y emmener",gmaps:"Google Maps",report:"Signaler un changement",sample:"Données d'exemple, non vérifiées.",noinfo:"Pas encore d'informations sur les produits.",street:"Rue",building:"Bâtiment",floor:"Étage",none:"Aucun résultat",loading:"Chargement des rues…",fail:"Rues non chargées. Touchez ici pour réessayer.",fromMarket:"Vous êtes loin ou votre position est indisponible : l'itinéraire part du marché de Kariakoo.",walk:"à pied",min:"min",routing:"Recherche de l'itinéraire…",noroute:"Aucun itinéraire. Essayez Google Maps.",tapAdd:"Touchez la carte à l'emplacement du bâtiment",copy:"Copier",copied:"Copié",near:"Vous êtes hors du marché de Kariakoo",mapfail:"Fond de carte indisponible, carte de secours utilisée.",nogeom:"Les tracés des rues n'ont pas chargé : liste seulement, sans carte.",outside:"Cet endroit est hors du marché",leaves:"Une partie de l'itinéraire sort du marché.",prov:"Limites du marché non vérifiées"}
+ sw:{search:"Tafuta viatu, mtaa, jengo…",go:"Nipeleke",gmaps:"Google Maps",report:"Ripoti mabadiliko",sample:"Data ya mfano, haijathibitishwa.",noinfo:"Bado hakuna taarifa za bidhaa.",street:"Mtaa",building:"Jengo",floor:"Ghorofa",shops:"Maduka",none:"Hakuna matokeo",loading:"Inapakia mitaa…",fail:"Imeshindikana kupakia mitaa. Gusa hapa kujaribu tena.",fromMarket:"Uko mbali au eneo lako halipatikani: njia inaanzia Soko la Kariakoo.",walk:"kwa miguu",min:"dak",routing:"Inatafuta njia…",noroute:"Njia haikupatikana. Jaribu Google Maps.",tapAdd:"Gusa ramani mahali pa jengo",copy:"Nakili",copied:"Imenakiliwa",near:"Uko nje ya soko la Kariakoo",mapfail:"Ramani ya nyuma haipatikani, nimetumia ramani mbadala.",nogeom:"Maumbo ya mitaa hayajapakiwa: orodha pekee, bila ramani.",outside:"Hapa ni nje ya soko",leaves:"Sehemu ya njia hii iko nje ya soko.",prov:"Mpaka unaonyeshwa ni wa makadirio (Kata ya Kariakoo, OSM) — si rasmi. Utabadilishwa ukithibitishwa.",offline:"Huna mtandao. Ramani ya msingi inaweza kosa vigae visivyohifadhiwa."},
+ en:{search:"Search shoes, street, building…",go:"Take me there",gmaps:"Google Maps",report:"Report a change",sample:"Sample data, not verified.",noinfo:"No commodity information yet.",street:"Street",building:"Building",floor:"Floor",shops:"Shops",none:"No results",loading:"Loading streets…",fail:"Could not load streets. Tap here to retry.",fromMarket:"You are far away or your location is unavailable: route starts at Kariakoo Market.",walk:"on foot",min:"min",routing:"Finding route…",noroute:"No route found. Try Google Maps.",tapAdd:"Tap the map where the building is",copy:"Copy",copied:"Copied",near:"You are outside Kariakoo market",mapfail:"Main map background unavailable, using a backup map.",nogeom:"Street shapes did not load: list only, no map highlight.",outside:"That is outside the market",leaves:"Part of this route goes outside the market.",prov:"Boundary shown is approximate (OSM Kariakoo ward, not official). It will be replaced with a confirmed trading-area outline.",offline:"You are offline. The basemap may be missing tiles that were not cached."},
+ fr:{search:"Chercher chaussures, rue, bâtiment…",go:"M'y emmener",gmaps:"Google Maps",report:"Signaler un changement",sample:"Données d'exemple, non vérifiées.",noinfo:"Pas encore d'informations sur les produits.",street:"Rue",building:"Bâtiment",floor:"Étage",shops:"Boutiques",none:"Aucun résultat",loading:"Chargement des rues…",fail:"Rues non chargées. Touchez ici pour réessayer.",fromMarket:"Vous êtes loin ou votre position est indisponible : l'itinéraire part du marché de Kariakoo.",walk:"à pied",min:"min",routing:"Recherche de l'itinéraire…",noroute:"Aucun itinéraire. Essayez Google Maps.",tapAdd:"Touchez la carte à l'emplacement du bâtiment",copy:"Copier",copied:"Copié",near:"Vous êtes hors du marché de Kariakoo",mapfail:"Fond de carte indisponible, carte de secours utilisée.",nogeom:"Les tracés des rues n'ont pas chargé : liste seulement, sans carte.",outside:"Cet endroit est hors du marché",leaves:"Une partie de l'itinéraire sort du marché.",prov:"La limite affichée est approximative (quartier Kariakoo OSM, non officiel). Elle sera remplacée par un contour confirmé de la zone marchande.",offline:"Vous êtes hors ligne. Le fond de carte peut manquer de tuiles non mises en cache."}
 };
 const $=id=>document.getElementById(id);
 const store={get(k){try{return localStorage.getItem(k)}catch{return null}},set(k,v){try{localStorage.setItem(k,v)}catch{}}};
@@ -110,16 +112,30 @@ async function loadBoundary(){
 }
 // The camera cannot leave the market or zoom out past it
 function lockView(){
-  const b=rings?ringBounds():new maplibregl.LngLatBounds([CONFIG.bbox[1],CONFIG.bbox[0]],[CONFIG.bbox[3],CONFIG.bbox[2]]);
+  const m=rings?ringBounds():new maplibregl.LngLatBounds([CONFIG.bbox[1],CONFIG.bbox[0]],[CONFIG.bbox[3],CONFIG.bbox[2]]);
   map.setMaxBounds(null);map.setMinZoom(0);
-  map.fitBounds(b,{padding:20,animate:false});
-  map.setMinZoom(map.getZoom());map.setMaxBounds(map.getBounds());
+  // 1) open on the whole market, below the search bar and chips
+  map.fitBounds(m,{padding:{top:140,bottom:40,left:24,right:24},animate:false});
+  const z=map.getZoom(),c=map.getCenter();
+  // 2) allow zooming out a little, never to the whole city
+  map.setMinZoom(z-.4);map.jumpTo({center:c,zoom:z-.4});
+  const wide=map.getBounds();
+  map.jumpTo({center:c,zoom:z});
+  // 3) panning limit: the widest allowed view, or the market plus 35% on every side, whichever is larger
+  const dx=(m.getEast()-m.getWest())*.35,dy=(m.getNorth()-m.getSouth())*.35;
+  map.setMaxBounds(new maplibregl.LngLatBounds(
+    [Math.min(wide.getWest(),m.getWest()-dx),Math.min(wide.getSouth(),m.getSouth()-dy)],
+    [Math.max(wide.getEast(),m.getEast()+dx),Math.max(wide.getNorth(),m.getNorth()+dy)]));
 }
 function maskOutside(){
+  // Whole screen shows the real map. Outside the market it is lightly faded, the edge is dotted.
   const world=[[-180,-85],[180,-85],[180,85],[-180,85],[-180,-85]];
+  const before=map.getLayer('sel')?'sel':undefined;
   map.addSource('mask',{type:'geojson',data:{type:'Feature',geometry:{type:'Polygon',coordinates:[world,...rings.map(r=>r[0])]}}});
-  map.addLayer({id:'mask',type:'fill',source:'mask',paint:{'fill-color':'#e8ece9'}},map.getLayer('sel')?'sel':undefined);
-  map.addLayer({id:'edge',type:'line',source:'mask',filter:['==','$type','Polygon'],paint:{'line-color':'#14532d','line-width':3}},map.getLayer('sel')?'sel':undefined);
+  map.addLayer({id:'mask',type:'fill',source:'mask',paint:{'fill-color':'#ffffff','fill-opacity':.38}},before);
+  map.addSource('edge',{type:'geojson',data:{type:'Feature',geometry:{type:'MultiLineString',coordinates:rings.flatMap(r=>r)}}});
+  map.addLayer({id:'edge-line',type:'line',source:'edge',paint:{'line-color':'#14532d','line-width':1.5,'line-opacity':.5}},before);
+  map.addLayer({id:'edge-dots',type:'line',source:'edge',layout:{'line-cap':'round'},paint:{'line-color':'#14532d','line-width':6,'line-dasharray':[0.01,2.2]}},before);
 }
 
 const RASTER={version:8,sources:{osm:{type:'raster',tiles:['https://tile.openstreetmap.org/{z}/{x}/{y}.png'],tileSize:256,maxzoom:19,attribution:'© OpenStreetMap contributors'}},layers:[{id:'osm',type:'raster',source:'osm'}]};
@@ -185,28 +201,39 @@ async function loadStreets(){
 }
 
 function build(ways){
-  const byName={};
-  ways.forEach(w=>clip(w.line).forEach(l=>(byName[w.name]??=[]).push(l)));
-  const key=n=>norm(n).replace(/\b(street|road|avenue|mtaa|wa|barabara|ya)\b/g,'').trim();
-  items=Object.entries(byName).map(([name,lines],i)=>{
-    const d=STREETS.find(s=>s.names.includes(key(name)));
-    const all=lines.flat();
-    return {id:'s'+i,type:'street',name,key:key(name),lines,all,cats:d?.cats||[],sample:d?.sample,at:all[Math.floor(all.length/2)]};
+  const baseKey=n=>norm(n).replace(/\b(street|road|avenue|mtaa|wa|barabara|ya)\b/g,'').replace(/[^a-z0-9& ]/g,' ').replace(/\s+/g,' ').trim();
+  const ALIAS={agrey:'aggrey',kongo:'congo',narungombe:'narungombe','narung ombe':'narungombe',mchikichini:'mchikichi',sukukuu:'sikukuu'};
+  const canon=n=>{const k=baseKey(n);return ALIAS[k]||k};
+  const byKey={};
+  ways.forEach(w=>{
+    const k=canon(w.name); if(!k) return;
+    const e=byKey[k]??={name:w.name,key:k,lines:[],names:new Set()};
+    e.names.add(w.name);
+    if(w.name[0]===w.name[0].toUpperCase() && (e.name[0]!==e.name[0].toUpperCase() || w.name.length<=e.name.length)) e.name=w.name;
+    clip(w.line).forEach(l=>e.lines.push(l));
+    byKey[k]=e;
+  });
+  items=Object.values(byKey).map((e,i)=>{
+    const d=STREETS.find(s=>s.names.some(a=>canon(a)===e.key||baseKey(a)===e.key));
+    const all=e.lines.flat();
+    const extra=[...e.names].flatMap(n=>n.split(/[&\/]/).map(s=>s.trim()).filter(Boolean));
+    return {id:'s'+i,type:'street',name:e.name,key:e.key,lines:e.lines,all,cats:d?.cats||[],sample:d?.sample,at:all[Math.floor(all.length/2)],aliases:extra};
   });
   PLACES.forEach((p,i)=>{
     let at=p.lat!=null?[p.lon,p.lat]:null;
     if(!at&&p.corner){
-      const [a,b]=p.corner.map(k=>items.filter(x=>x.type==='street'&&x.key===k).flatMap(x=>x.all));
+      const [a,b]=p.corner.map(k=>{const ck=canon(k);return items.filter(x=>x.type==='street'&&(x.key===ck||baseKey(x.key)===ck)).flatMap(x=>x.all)});
       let best=Infinity;
       a.forEach(x=>b.forEach(y=>{const d=dist(x,y);if(d<best&&d<60){best=d;at=x}}));
     }
-    if(at&&inside(at))items.push({id:'p'+i,type:'place',name:p.name,cats:p.cats,floor:p.floor,sample:p.sample,at});
+    if(at&&inside(at))items.push({id:'p'+i,type:'place',name:p.name,cats:p.cats,floor:p.floor,shops:p.shops,note:p.note,sample:p.sample,at});
   });
   if(!ways.length){ // no street shapes: keep search and filters useful with names only
-    STREETS.forEach((d,i)=>items.push({id:'n'+i,type:'street',name:d.names[0].replace(/^./,c=>c.toUpperCase()),key:d.names[0],lines:[],all:[],cats:d.cats,sample:d.sample,at:CONFIG.center,noGeom:true}));
+    STREETS.forEach((d,i)=>{const k=canon(d.names[0]);items.push({id:'n'+i,type:'street',name:d.names[0].replace(/^./,c=>c.toUpperCase()),key:k,lines:[],all:[],cats:d.cats,sample:d.sample,at:CONFIG.center,noGeom:true,aliases:d.names})});
   }
-  items.forEach(i=>i.words=i.cats.flatMap(c=>{const x=CATEGORIES[c];return [x.sw,x.en,x.fr,...x.words]}));
-  fuse=new Fuse(items,{keys:['name','words'],threshold:.3,ignoreLocation:true,getFn:(o,path)=>{const v=o[path[0]];return Array.isArray(v)?v.map(norm):norm(v)}});
+  items.forEach(i=>{const catw=i.cats.flatMap(c=>{const x=CATEGORIES[c];return [x.sw,x.en,x.fr,...x.words]});i.words=[...catw,...(i.aliases||[])];});
+  fuse=new Fuse(items,{keys:['name','words','aliases'],threshold:.3,ignoreLocation:true,getFn:(o,path)=>{const v=o[path[0]];return Array.isArray(v)?v.map(norm):norm(v||'')}});
+  graph=null;
   if(ready)draw();
 }
 
@@ -223,16 +250,17 @@ const catNames=i=>i.cats.map(c=>CATEGORIES[c][lang]).join(', ');
 function search(){
   const q=norm($('q').value.trim()), box=$('results');
   if(!fuse){if(q||filter)status(tr('loading'));return}
-  if(!q&&!filter){box.hidden=true;return}
+  if(!q&&!filter){box.hidden=true;$('q').setAttribute('aria-expanded','false');return}
   let list=q?fuse.search(q).map(r=>r.item):items;
   if(filter)list=list.filter(i=>i.cats.includes(filter));
   box.replaceChildren(...list.slice(0,12).map(i=>{
     const b=btn(i.name,()=>select(i));
+    b.setAttribute('role','option');
     b.append(el('small',tr(i.type==='street'?'street':'building')+(i.cats.length?' · '+catNames(i):'')));
     return b;
   }));
   if(!list.length)box.append(el('small',tr('none')));
-  box.hidden=false;
+  box.hidden=false;$('q').setAttribute('aria-expanded','true');
 }
 
 function open(...nodes){$('body').replaceChildren(...nodes);$('sheet').hidden=false;$('tools').hidden=innerWidth<760;status('')}
@@ -248,7 +276,11 @@ function select(i){
   const actions=el('div',null,'row');
   if(!i.noGeom)actions.append(btn(tr('go'),()=>route(i),'primary'));
   actions.append(btn(tr('report'),()=>report(i)));
-  const nodes=[el('h2',i.name),el('small',tr(i.type==='street'?'street':'building')+(i.floor?` · ${tr('floor')} ${i.floor}`:'')),i.cats.length?tags:el('p',tr('noinfo'))];
+  const meta=[tr(i.type==='street'?'street':'building')];
+  if(i.floor) meta.push(`${tr('floor')} ${i.floor}`);
+  if(i.shops) meta.push(`${tr('shops')} ${i.shops}`);
+  const nodes=[el('h2',i.name),el('small',meta.join(' · ')),i.cats.length?tags:el('p',tr('noinfo'))];
+  if(i.note) nodes.push(el('p',i.note));
   if(i.noGeom)nodes.push(el('p',tr('nogeom'),'warn'));
   if(i.sample)nodes.push(el('p',tr('sample'),'warn'));
   open(...nodes,actions);
@@ -261,6 +293,49 @@ function locate(){return new Promise(res=>{
   navigator.geolocation.getCurrentPosition(p=>{pos=[p.coords.longitude,p.coords.latitude];meMarker.setLngLat(pos).addTo(map);res(pos)},()=>res(null),{enableHighAccuracy:true,timeout:8000,maximumAge:15000});
 })}
 
+// --- walking graph built from loaded street lines (client-side, stays inside boundary) ---
+let graph=null;
+function buildGraph(){
+  const nodes=[], adj=[];
+  const key=p=>p[1].toFixed(5)+','+p[0].toFixed(5);
+  const idx=new Map();
+  const addNode=p=>{const k=key(p);let i=idx.get(k);if(i==null){i=nodes.length;nodes.push(p);adj.push([]);idx.set(k,i)}return i};
+  const addEdge=(a,b)=>{const d=dist(nodes[a],nodes[b]);if(!d)return;adj[a].push({to:b,d});adj[b].push({to:a,d})};
+  items.filter(i=>i.type==='street').forEach(s=>s.lines.forEach(line=>{
+    let prev=null; line.forEach(p=>{const id=addNode(p); if(prev!=null) addEdge(prev,id); prev=id;});
+  }));
+  graph={nodes,adj};
+}
+function nearestNode(pt){
+  if(!graph) return -1; let best=-1,bd=Infinity;
+  graph.nodes.forEach((n,i)=>{const d=dist(pt,n); if(d<bd){bd=d;best=i}});
+  return best;
+}
+function routeGraph(from,to){
+  if(!graph || !graph.nodes.length) return null;
+  const s=nearestNode(from), t=nearestNode(to);
+  if(s<0||t<0) return null;
+  const n=graph.nodes.length, g=new Array(n).fill(Infinity), f=new Array(n).fill(Infinity), prev=new Array(n).fill(-1), used=new Array(n).fill(false);
+  g[s]=0; f[s]=dist(graph.nodes[s],graph.nodes[t]);
+  for(let step=0;step<n;step++){
+    let u=-1,best=Infinity;
+    for(let i=0;i<n;i++) if(!used[i]&&f[i]<best){best=f[i];u=i}
+    if(u===-1||u===t) break;
+    used[u]=true;
+    for(const e of graph.adj[u]){
+      const ng=g[u]+e.d;
+      if(ng<g[e.to]){prev[e.to]=u; g[e.to]=ng; f[e.to]=ng+dist(graph.nodes[e.to],graph.nodes[t]);}
+    }
+  }
+  if(!isFinite(g[t])) return null;
+  const path=[]; for(let cur=t; cur!==-1; cur=prev[cur]) path.push(graph.nodes[cur]);
+  path.reverse();
+  // include actual endpoints for a nicer line
+  const coords=[from,...path,to];
+  let d=0; for(let i=1;i<coords.length;i++) d+=dist(coords[i-1],coords[i]);
+  return {coords,duration:d/1.3, distance:d}; // ~1.3 m/s walking
+}
+
 async function route(i){
   if(pending)return;pending=true;
   status(tr('routing'));
@@ -272,15 +347,24 @@ async function route(i){
   const gmaps=`https://www.google.com/maps/dir/?api=1&destination=${to[1]},${to[0]}&travelmode=walking`;
   const link=()=>{const a=el('a',tr('gmaps'));a.href=gmaps;a.target='_blank';a.rel='noopener';return a};
   try{
-    const r=await fetch(`https://routing.openstreetmap.de/routed-foot/route/v1/foot/${from.join()};${to.join()}?overview=full&geometries=geojson`,{signal:AbortSignal.timeout(12000)});
-    const rt=(await r.json()).routes[0];
+    if(!graph) buildGraph();
+    let rt=routeGraph(from,to);
+    // fallback to OSRM if graph routing fails (e.g. disconnected)
+    if(!rt){
+      const r=await fetch(`https://routing.openstreetmap.de/routed-foot/route/v1/foot/${from.join()};${to.join()}?overview=full&geometries=geojson`,{signal:AbortSignal.timeout(12000)});
+      const j=await r.json(); const o=j.routes&&j.routes[0];
+      if(o) rt={coords:o.geometry.coordinates,duration:o.duration,distance:o.distance,osrm:true,geom:o.geometry};
+    }
+    if(!rt) throw new Error('no route');
     if(current!==i)return;
-    map.getSource('route').setData({type:'Feature',geometry:rt.geometry});
-    const c=rt.geometry.coordinates,b=c.reduce((b,p)=>b.extend(p),new maplibregl.LngLatBounds(c[0],c[0]));
+    const geometry=rt.geom||{type:'LineString',coordinates:rt.coords};
+    map.getSource('route').setData({type:'Feature',geometry});
+    const c=geometry.coordinates,b=c.reduce((b,p)=>b.extend(p),new maplibregl.LngLatBounds(c[0],c[0]));
     const wide=innerWidth>=760;
     const nodes=[el('h2',i.name),el('p',`${Math.round(rt.distance)} m · ${Math.max(1,Math.round(rt.duration/60))} ${tr('min')} ${tr('walk')}`)];
-    if(!rt.geometry.coordinates.every(inside))nodes.push(el('p',tr('leaves'),'warn'));
+    if(!c.every(inside))nodes.push(el('p',tr('leaves'),'warn'));
     if(!near)nodes.push(el('p',tr('fromMarket'),'warn'));
+    if(!rt.osrm){} // local graph
     const row=el('div',null,'row');row.append(link(),btn('←',()=>select(i)));
     open(...nodes,row);
     map.fitBounds(b,{padding:wide?{top:80,bottom:80,left:440,right:60}:{top:140,bottom:$('sheet').offsetHeight+30,left:40,right:40},maxZoom:17.5});
@@ -298,7 +382,7 @@ function report(i){
 function addPlace({lng,lat}){
   if(!inside([lng,lat]))return status(tr('outside'));
   setAdding(false);
-  const code=`{ name:"", lat:${lat.toFixed(6)}, lon:${lng.toFixed(6)}, floor:"", cats:[""], sample:false },`;
+  const code=`{ name:"", lat:${lat.toFixed(6)}, lon:${lng.toFixed(6)}, floor:"", shops:"", note:"", cats:[""], sample:false },`;
   const b=btn(tr('copy'),async()=>{try{await navigator.clipboard.writeText(code);b.textContent=tr('copied')}catch{}},'primary');
   const row=el('div',null,'row');row.append(b);
   open(el('h2',tr('building')),el('pre',code),row);
@@ -322,7 +406,7 @@ $('close').onclick=close;
 $('add').onclick=()=>{close();setAdding(!adding)};
 $('me').onclick=async()=>{const p=await locate();if(p&&(rings?inside(p):dist(p,CONFIG.center)<3000))map.easeTo({center:p,zoom:17});else status(tr('near'),()=>status(''))};
 ui();
-(async()=>{await loadBoundary();if(!rings)$('unverified').hidden=false;if(ready){if(rings&&!map.getSource('mask'))maskOutside();lockView()}await loadStreets()})();
+(async()=>{await loadBoundary();$('unverified').hidden=false;if(ready){if(rings&&!map.getSource('mask'))maskOutside();lockView()}await loadStreets()})();
 $('add').hidden=!new URLSearchParams(location.search).has('edit'); // field-collection mode: add ?edit to the address
 if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js');
 </script>
