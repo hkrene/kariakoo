@@ -3,7 +3,14 @@
 window.CONFIG = {
   center: [39.27493, -6.81967],            // Kariakoo Market [lon, lat]
   bbox: [-6.828, 39.266, -6.812, 39.283],  // south, west, north, east
-  whatsapp: ""                             // your number for "Report a change", e.g. "255712345678"
+  whatsapp: "",                            // your number for "Report a change", e.g. "255712345678"
+  // Satellite imagery source (swappable). Check provider terms before public/high-traffic use.
+  satellite: {
+    tiles: ['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'],
+    tileSize: 256,
+    maxzoom: 19,
+    attribution: 'Imagery © Esri, Maxar, Earthstar Geographics, and the GIS User Community'
+  }
 };
 
 window.CATEGORIES = {

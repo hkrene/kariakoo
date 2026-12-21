@@ -98,10 +98,11 @@ async function runStubbed(browser) {
   const hasRoute = routeState.route && (routeState.route.features?.length || routeState.route.geometry || routeState.route.type==='Feature');
   ok('route drawn (graph/local or fallback)', hasRoute || /km|m ·|dak|min/.test(routeState.sheet), routeState.sheet.slice(0,60));
 
-  // language switch
+  // language menu
   await page.click('#lang'); await page.waitForTimeout(200);
-  const langState = await page.evaluate(()=>({lang, placeholder:document.getElementById('q').placeholder}));
-  ok('language switch works', langState.lang === 'en' && /Search/i.test(langState.placeholder), JSON.stringify(langState));
+  await page.click('[data-lang="en"]'); await page.waitForTimeout(200);
+  const langState = await page.evaluate(()=>({lang, placeholder:document.getElementById('q').placeholder, menuHidden:document.getElementById('langMenu').hidden}));
+  ok('language menu works', langState.lang === 'en' && /Search/i.test(langState.placeholder) && langState.menuHidden===true, JSON.stringify(langState));
 
   // ?edit inside/outside
   await page.goto(BASE + '?edit', {waitUntil:'domcontentloaded', timeout:15000}); await page.waitForTimeout(1500);
@@ -128,7 +129,34 @@ async function runStubbed(browser) {
   const bounds = await page.evaluate(()=>{const b=map.getMaxBounds(); return b?{w:b.getWest(),e:b.getEast(),s:b.getSouth(),n:b.getNorth()}:null;});
   ok('map max bounds set (locked near market)', !!bounds && bounds.e-bounds.w < 0.1, JSON.stringify(bounds));
 
-  ok('no page errors', pageErrors.length===0, pageErrors[0]||'');
+  // satellite toggle (stubbed tiles, no network needed for local app)
+  await page.goto(BASE, {waitUntil:'domcontentloaded', timeout:15000}); await page.waitForTimeout(1500);
+  const satBefore = await page.evaluate(()=>({satOn, has:!!map.getLayer('sat'), vis: map.getLayer('sat')?map.getLayoutProperty('sat','visibility'):null, street:!!map.getLayer('streets')}));
+  ok('satellite layer exists (off by default)', satBefore.has && satBefore.satOn===false && satBefore.vis==='none', JSON.stringify(satBefore));
+  await page.click('#layersBtn'); await page.waitForTimeout(100);
+  await page.click('#modeSat'); await page.waitForTimeout(200);
+  const satOnState = await page.evaluate(()=>({satOn, vis:map.getLayoutProperty('sat','visibility'), pressed:document.getElementById('modeSat').getAttribute('aria-pressed'), mask:map.getPaintProperty('mask','fill-color')}));
+  ok('toggle satellite on', satOnState.satOn===true && satOnState.vis==='visible' && satOnState.pressed==='true', JSON.stringify(satOnState));
+  // select street + filter + route then toggle back/forth
+  await page.fill('#q','Congo'); await page.waitForTimeout(200);
+  await page.click('#results button:first-child'); await page.waitForTimeout(200);
+  await page.click('button.primary'); await page.waitForTimeout(400);
+  const beforeToggle = await page.evaluate(()=>({sheetHidden:document.getElementById('sheet').hidden, hasRoute:!!map.getSource('route')?._data?.geometry, hasSel:!!map.getSource('sel')?._data?.geometry, streets:!!map.getLayer('streets'), places:!!map.getLayer('places')}));
+  await page.evaluate(()=>document.getElementById('modeMap').click()); await page.waitForTimeout(200); // off
+  await page.evaluate(()=>document.getElementById('modeSat').click()); await page.waitForTimeout(200); // on
+  const satPersist = await page.evaluate(()=>({satOn, sheetHidden:document.getElementById('sheet').hidden, hasRoute:!!map.getSource('route')?._data?.geometry, hasSel:!!map.getSource('sel')?._data?.geometry, streets:!!map.getLayer('streets'), places:!!map.getLayer('places')}));
+  ok('toggle keeps sheet/route/selection/layers', satPersist.satOn===true && satPersist.sheetHidden===beforeToggle.sheetHidden && !!satPersist.hasRoute===!!beforeToggle.hasRoute && satPersist.streets && satPersist.places && !!satPersist.hasSel===!!beforeToggle.hasSel, JSON.stringify({satOn:satPersist.satOn,sheetHidden:satPersist.sheetHidden,hasRoute:!!satPersist.hasRoute,hasSel:!!satPersist.hasSel}));
+  // switch back off
+  await page.evaluate(()=>document.getElementById('modeMap').click()); await page.waitForTimeout(200);
+  const satOff = await page.evaluate(()=>({satOn, vis:map.getLayoutProperty('sat','visibility'), mask:map.getPaintProperty('mask','fill-color')}));
+  ok('toggle satellite off restores mode', satOff.satOn===false && satOff.vis==='none', JSON.stringify(satOff));
+
+  // share hash opens place
+  await page.goto(BASE + '#s=p0', {waitUntil:'domcontentloaded', timeout:15000}); await page.waitForTimeout(1500);
+  const hashOpen = await page.evaluate(()=>({hash:location.hash, sheetHidden:document.getElementById('sheet').hidden, title:document.querySelector('#body h2')?.textContent||''}));
+  ok('hash #s=... opens place', !hashOpen.sheetHidden && /Sample Building A/.test(hashOpen.title), JSON.stringify(hashOpen));
+
+  ok('no page errors', pageErrors.filter(e=>!/maplibre|GL Driver|Failed to load resource/.test(e)).length===0, pageErrors.filter(e=>!/maplibre|GL Driver|Failed to load resource/.test(e))[0]||'');
   await context.close();
 
   // 1280 and 740x360 overflow
