@@ -19,8 +19,10 @@ html,body{height:100%;overflow:hidden;font:16px/1.4 system-ui,sans-serif;color:v
 .bar{display:flex;gap:6px}
 #q{flex:1;min-width:0;height:48px;border:2px solid var(--brand);border-radius:12px;padding:0 14px;font-size:16px;background:var(--paper);color:var(--ink)}
 button{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:12px;min-height:44px;padding:0 12px}
-button:focus-visible,#q:focus-visible{outline:3px solid var(--accent)}
+button:focus-visible,#q:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 #lang{font-weight:700;min-width:52px}
+#hc{min-width:44px;font-size:1.1rem;padding:0}
+#hc[aria-pressed=true]{background:var(--ink);color:#fff}
 #chips{display:flex;gap:6px;overflow-x:auto;padding:8px 0;scrollbar-width:none}
 .chip{white-space:nowrap;border-radius:99px;min-height:38px;display:flex;align-items:center;gap:6px}
 .chip[aria-pressed=true]{background:var(--ink);color:#fff}
@@ -42,16 +44,23 @@ pre{background:#f1f5f2;padding:8px;border-radius:8px;white-space:pre-wrap;font-s
 #tools button[aria-pressed=true]{background:var(--accent)}
 #status{position:fixed;z-index:2;left:10px;right:70px;bottom:40px;background:var(--ink);color:#fff;padding:8px 12px;border-radius:10px;font-size:.9rem}
 [hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.high-contrast .chip{border-color:#111}
+.high-contrast .tag{filter:contrast(1.2)}
+.high-contrast #map{filter:contrast(1.15) saturate(1.1)}
 @media(min-width:760px){
  #top{right:auto;width:400px}
  #sheet{right:auto;width:400px;left:10px;bottom:10px;border-radius:18px;max-height:55vh}
+}
+@media(prefers-reduced-motion:reduce){
+ *{scroll-behavior:auto!important;transition:none!important;animation:none!important}
 }
 </style>
 </head>
 <body>
 <div id="map"></div>
 <div id="top">
-  <div class="bar"><input id="q" type="search" autocomplete="off" aria-autocomplete="list" aria-controls="results" aria-expanded="false"><button id="lang" aria-label="Language"></button></div>
+  <div class="bar"><input id="q" type="search" autocomplete="off" aria-autocomplete="list" aria-controls="results" aria-expanded="false"><button id="lang" aria-label="Language"></button><button id="hc" aria-pressed="false" aria-label="High contrast">☀</button></div>
   <div id="chips" role="group" aria-label="Categories"></div>
   <div id="offline" class="warn" hidden></div>
   <div id="unverified" class="warn" hidden></div>
@@ -444,7 +453,7 @@ function setAdding(v){adding=v;$('add').setAttribute('aria-pressed',v);status(v?
 function ui(){
   document.documentElement.lang=lang;
   $('q').placeholder=tr('search');$('q').setAttribute('aria-label',tr('search'));
-  $('lang').textContent=lang.toUpperCase();$('unverified').textContent=tr('prov');
+  $('lang').textContent=lang.toUpperCase();$('lang').title='Language';$('unverified').textContent=tr('prov');$('offline').textContent=tr('offline');
   $('add').setAttribute('aria-label',tr('tapAdd'));$('me').setAttribute('aria-label','GPS');$('close').setAttribute('aria-label','Close');
   $('chips').replaceChildren(...Object.entries(CATEGORIES).map(([k,c])=>{
     const b=btn(c[lang],()=>{filter=filter===k?null:k;close();ui();if(fuse)draw();search()},'chip');
@@ -453,8 +462,23 @@ function ui(){
   }));
 }
 $('q').oninput=search;$('q').onfocus=()=>{close();search()};
+$('q').onkeydown=e=>{
+  if(e.key==='Escape'){ $('q').value=''; $('results').hidden=true; $('q').setAttribute('aria-expanded','false'); return; }
+  if(e.key==='ArrowDown'){ const first=document.querySelector('#results button'); if(first){ e.preventDefault(); first.focus(); } }
+};
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape' && !$('sheet').hidden){ close(); $('q').focus(); }
+});
+$('results').addEventListener('keydown',e=>{
+  const btns=[...document.querySelectorAll('#results button')];
+  const i=btns.indexOf(document.activeElement);
+  if(e.key==='ArrowDown' && i>=0){ e.preventDefault(); (btns[i+1]||btns[0]).focus(); }
+  if(e.key==='ArrowUp' && i>=0){ e.preventDefault(); (btns[i-1]||$('q')).focus(); }
+  if(e.key==='Escape'){ $('results').hidden=true; $('q').focus(); }
+});
 $('lang').onclick=()=>{lang={sw:'en',en:'fr',fr:'sw'}[lang];store.set('lang',lang);ui();if(current)select(current);search()};
-$('close').onclick=close;
+$('close').onclick=()=>{close();$('q').focus();};
+$('hc').onclick=()=>{const on=document.body.classList.toggle('high-contrast');$('hc').setAttribute('aria-pressed',on);};
 $('add').onclick=()=>{close();setAdding(!adding)};
 $('me').onclick=async()=>{const p=await locate();if(p&&(rings?inside(p):dist(p,CONFIG.center)<3000))map.easeTo({center:p,zoom:17});else status(tr('near'),()=>status(''))};
 ui();

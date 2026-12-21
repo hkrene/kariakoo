@@ -1,5 +1,5 @@
 // Network first, cached copy when offline
-const C='kariakoo-v6';
+const C='kariakoo-v7';
 const HOSTS=[location.host,'unpkg.com','tiles.openfreemap.org'];
 self.addEventListener('fetch',e=>{
   if(e.request.method!=='GET'||!HOSTS.includes(new URL(e.request.url).host))return;

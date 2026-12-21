@@ -1,33 +1,83 @@
 # Ramani Kariakoo (prototype)
 
-## Run it
-    python3 -m http.server 8000      then open http://localhost:8000
-To put it online, upload the folder to Netlify, Vercel or GitHub Pages.
-GPS and offline mode need HTTPS (localhost also works).
+Simple mobile-first map web app for navigating Kariakoo market (Dar es Salaam). No login, no accounts.
 
-## Add real data (data.js)
-- STREETS: what each street sells. PLACES: buildings.
-- Open the site with `?edit` at the end, tap ＋, tap a building, copy the line into PLACES.
-- Set `sample:false` once verified.
-- Set CONFIG.whatsapp to receive "Report a change" messages.
+## Run locally
 
-## Before a public launch
-The free street, tile and routing servers are shared community services with usage limits.
-Save the street data as a file and pick a routing plan (e.g. openrouteservice) if traffic grows.
-Keep the OpenStreetMap credit visible.
+```bash
+python3 -m http.server 8000
+# then open http://localhost:8000
+```
+
+Do not use `file://` (fetch/service worker/geolocation need HTTP).
+
+## Deploy (static hosting)
+
+Works on Netlify, Vercel, or GitHub Pages (static files, no build step).
+
+### Netlify
+1. Push this folder to a Git repo (or drag-drop the folder in Netlify).
+2. Build command: *(none)*. Publish directory: `.` (repo root).
+3. Deploy. Netlify serves over HTTPS automatically.
+
+### Vercel
+1. Import the Git repo in Vercel.
+2. Framework preset: **Other**. Build command: *(none)*. Output directory: `.`
+3. Deploy (HTTPS automatic).
+
+### GitHub Pages
+1. Push to GitHub.
+2. Repo Settings → Pages → Deploy from branch (`main`, `/root`).
+3. Site will be served over HTTPS.
+
+### HTTPS / GPS / offline
+- GPS (`Nipeleke` / locate) and the service worker need HTTPS (localhost is also allowed).
+- After first load, the app shell/data can work offline; basemap tiles may be missing if not cached.
+
+## Data (edit `data.js`)
+
+- `STREETS`: what each street sells. `PLACES`: buildings.
+- Open the site with `?edit` at the end, tap `+`, tap a building, copy the generated `PLACES` line.
+- Optional place fields: `floor`, `shops` ("10-30"), `note`, `phone`.
+- Set `sample:false` only after verifying on the ground.
+- `CONFIG.whatsapp`: leave empty unless you intentionally want a public "Report a change" WhatsApp number.
+
+## Ground verification workflow
+
+1. Run `python3 tools/build_unmatched_report.py` to regenerate:
+   - `tools/unmatched_streets.txt` (human report)
+   - `tools/streets_to_verify.csv` (fill this in)
+2. Give `tools/streets_to_verify.csv` to someone on the ground. Fill **"what is sold (plain words)"** and **categories_codes** (use: `shoes, clothes, mtumba, electronics, utensils, fabrics`). Set `verified` to `yes` only when checked.
+3. Preview changes: `python3 tools/apply_csv.py`
+4. Apply: `python3 tools/apply_csv.py --write` (marks `sample:false` only for rows where `verified` is yes; does not guess commodities).
+5. Validate: `python3 tools/check_data.py`
 
 ## Market boundary
-The download does not include a boundary. To add one:
-1. Run `python3 get_boundary.py` in this folder (needs internet).
-2. Open the printed link and confirm it is the area you mean.
-3. Reload the app. It now stays inside that outline.
-OpenStreetMap is community-mapped, not an official source. To verify it, compare with
-ward boundaries from Ilala Municipal Council or Tanzania's National Bureau of Statistics.
-The ward and the trading area may differ; to use your own outline, draw it at geojson.io
-and save it as boundary.geojson. Walking routes come from a public server and can
-leave the outline; the app warns when they do.
+
+Current `boundary.geojson` is the **OSM Kariakoo ward outline (relation 5559150, approximate/not official)**, used until a confirmed trading-area outline is provided. Keep `boundary.ward.geojson` as a copy.
+To replace: save a confirmed GeoJSON Polygon/MultiPolygon as `boundary.geojson`.
+Regenerate streets after boundary change:
+
+```bash
+python3 get_streets.py   # downloads named streets into streets.json (needs internet)
+```
 
 ## If streets do not load
-Run `python3 get_streets.py` once (needs internet) and keep the `streets.json` it creates next to
-`index.html`. The app uses that file first, so it no longer depends on the Overpass servers.
-# kariakoo
+
+Keep the generated `streets.json` next to `index.html`. The app uses it first and falls back to Overpass only if missing. `streets.full.json` is the larger bbox download; `streets.json` is the ward-bbox-clipped version.
+
+## Routing
+
+Routing is client-side over a walking graph built from local street segments (snapped/joined at crossings, clipped to boundary). If graph routing fails, the app tries the public OSRM foot server and always offers a Google Maps link as backup. Public routing servers have usage limits; for growth, self-host routing or use a properly proxied service (do not embed private API keys in client code).
+
+## Attribution & usage limits
+
+- Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) (ODbL). Keep attribution visible.
+- Basemap tiles/style by [OpenFreeMap](https://openfreemap.org/) / OpenMapTiles (check their current terms/limits before heavy traffic).
+- Public Overpass/OSRM endpoints are shared community services with rate/availability limits; the app degrades gracefully but you should host/caches street data (`streets.json`) and consider your own routing for production traffic.
+- No analytics, no trackers.
+
+## Privacy / safety
+
+- No accounts, no backend.
+- Do not commit real personal phone numbers or API keys. `CONFIG.whatsapp` is empty by default.
